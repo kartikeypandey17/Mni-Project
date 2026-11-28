@@ -21,7 +21,7 @@ function DroneCard({ drone }) {
   const location = drone.location?.city || drone.location || ''
 
   return (
-    <article className="group relative flex flex-col rounded-xl bg-surface border border-line hover:border-line-strong transition-colors overflow-hidden">
+    <article className="card-shimmer group relative flex flex-col rounded-xl bg-surface border border-line hover:border-line-strong hover:shadow-[0_8px_32px_rgba(0,240,255,0.1)] hover:-translate-y-1 transition-all duration-300 overflow-hidden">
       <Link to={`/drones/${id}`} className="block aspect-[4/3] bg-surface-2 overflow-hidden">
         {drone.image && (
           <img src={drone.image} alt={drone.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />

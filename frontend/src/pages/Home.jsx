@@ -727,6 +727,109 @@ function UseCasesSection() {
 }
 
 // ── Main Home ─────────────────────────────────────────────────────────────
+// ── Animated Count-Up Hook ────────────────────────────────────────────────────
+function useCountUp(target, duration, startTrigger) {
+  if (duration === undefined) duration = 1800
+  if (startTrigger === undefined) startTrigger = true
+  const [count, setCount] = useState(0)
+  useEffect(() => {
+    if (!startTrigger) return
+    let start = 0
+    const step = Math.ceil(target / (duration / 16))
+    const timer = setInterval(() => {
+      start += step
+      if (start >= target) { setCount(target); clearInterval(timer) }
+      else setCount(start)
+    }, 16)
+    return () => clearInterval(timer)
+  }, [target, duration, startTrigger])
+  return count
+}
+
+// ── Marquee Ticker Strip ───────────────────────────────────────────────────────
+const tickerItems = [
+  { icon: 'flight_takeoff', text: '500+ Drones Available' },
+  { icon: 'verified', text: 'DGCA Certified Fleet' },
+  { icon: 'schedule', text: 'Same-Day Dispatch' },
+  { icon: 'shield', text: 'Fully Insured Rentals' },
+  { icon: 'star', text: '4.9 Avg Rating' },
+  { icon: 'location_on', text: 'Pan-India Coverage' },
+  { icon: 'bolt', text: 'Instant Booking Approval' },
+  { icon: 'camera', text: '4K to 8K Optics' },
+  { icon: 'battery_charging_full', text: '50 Min Max Endurance' },
+  { icon: 'groups', text: '2,500+ Happy Pilots' },
+]
+
+function MarqueeTicker() {
+  const doubled = [...tickerItems, ...tickerItems]
+  return (
+    <div className="relative overflow-hidden py-3 border-y border-white/[0.06]"
+      style={{ background: 'linear-gradient(90deg, #07090e 0%, #0a0d15 50%, #07090e 100%)' }}>
+      <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: 'linear-gradient(90deg, #07090e, transparent)' }} />
+      <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: 'linear-gradient(270deg, #07090e, transparent)' }} />
+      <div className="animate-marquee flex gap-0 whitespace-nowrap" style={{ width: 'max-content' }}>
+        {doubled.map((item, i) => (
+          <span key={i} className="inline-flex items-center gap-2 px-6 text-[11px] font-semibold uppercase tracking-widest text-white/50 hover:text-[#00f0ff] transition-colors cursor-default" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+            <span className="material-symbols-outlined text-[#00f0ff]/60" style={{ fontSize: '14px', fontVariationSettings: "'FILL' 1" }}>{item.icon}</span>
+            {item.text}
+            <span className="mx-3 text-white/15">·</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// ── Animated Stats Banner ──────────────────────────────────────────────────────
+function AnimatedStatsBanner() {
+  const ref = useRef(null)
+  const [triggered, setTriggered] = useState(false)
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setTriggered(true) }, { threshold: 0.3 })
+    if (ref.current) observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [])
+  const drones = useCountUp(500, 1500, triggered)
+  const shops = useCountUp(50, 1200, triggered)
+  const customers = useCountUp(2500, 2000, triggered)
+  const rentals = useCountUp(10000, 2500, triggered)
+  const stats = [
+    { label: 'Available Drones', value: drones, suffix: '+', icon: 'flight_takeoff', raw: false },
+    { label: 'Rental Shops', value: shops, suffix: '+', icon: 'store', raw: false },
+    { label: 'Happy Pilots', value: customers, suffix: '+', icon: 'groups', raw: false },
+    { label: 'Successful Rentals', value: rentals >= 10000 ? '10,000' : rentals.toLocaleString('en-IN'), suffix: '+', icon: 'check_circle', raw: true },
+  ]
+  return (
+    <section ref={ref} className="relative border-y border-white/5 py-10 overflow-hidden" style={{ background: 'linear-gradient(135deg, #07090e 0%, #0a0d15 100%)' }}>
+      <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 60% 80% at 50% 50%, rgba(0,240,255,0.04) 0%, transparent 70%)' }} />
+      <div className="absolute top-4 right-6 flex items-center gap-2 text-[11px] text-white/40" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+        <span className="relative flex h-2 w-2">
+          <span className="live-ping absolute inline-flex h-full w-full rounded-full bg-[#4ae176] opacity-75" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-[#4ae176]" />
+        </span>
+        LIVE PLATFORM DATA
+      </div>
+      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+          {stats.map((stat, i) => (
+            <div key={i} className="space-y-3 group">
+              <div className="flex justify-center">
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center transition-all group-hover:scale-110" style={{ background: 'rgba(0,240,255,0.08)', border: '1px solid rgba(0,240,255,0.2)' }}>
+                  <span className="material-symbols-outlined text-[#00f0ff]" style={{ fontSize: '20px', fontVariationSettings: "'FILL' 1" }}>{stat.icon}</span>
+                </div>
+              </div>
+              <div className="stat-glow text-[46px] sm:text-[54px] font-bold text-[#00f0ff] leading-none tracking-tight" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
+                {stat.raw ? stat.value : stat.value.toLocaleString('en-IN')}{stat.suffix}
+              </div>
+              <div className="text-[11px] text-white/40 uppercase tracking-widest" style={{ fontFamily: 'JetBrains Mono, monospace' }}>{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Home() {
   // Featured drones come from the live catalogue (admin-added drones included)
   const [featuredDrones, setFeaturedDrones] = useState([])
@@ -877,30 +980,10 @@ function Home() {
         </div>
       </section>
 
-      {/* ── STATS BANNER ────────────────────────────────────────────────── */}
-      <section className="border-y border-white/5 py-8" style={{ background: 'linear-gradient(135deg, #07090e 0%, #0a0d15 100%)' }}>
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-            {statsData.map((stat, i) => (
-              <div key={i} className="space-y-2">
-                <div
-                  className="text-[48px] sm:text-[56px] font-bold text-accent leading-none"
-                  style={{ }}
-                >
-                  {stat.value}
-                </div>
-                <div
-                  className="text-[11px] text-white/35 uppercase tracking-wide"
-                >
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+{/* ── STATS BANNER (animated) ──────────────────────────────────────────── */}
+      <AnimatedStatsBanner />
 
-      {/* ── WHY CHOOSE US ───────────────────────────────────────────────── */}
+            {/* ── WHY CHOOSE US ───────────────────────────────────────────────── */}
       <section className="bg-canvas py-10">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
           <div className="text-center mb-6">

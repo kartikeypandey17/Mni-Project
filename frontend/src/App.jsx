@@ -10,6 +10,7 @@ import ErrorBoundary from './components/common/ErrorBoundary'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
+import ScrollToTopButton from './components/ScrollToTopButton'
 import CustomerLayout from './layouts/CustomerLayout'
 import ShopOwnerLayout from './layouts/ShopOwnerLayout'
 import SuperAdminLayout from './layouts/SuperAdminLayout'
@@ -213,6 +214,9 @@ function AppLayout() {
 
       {/* Public Site Footer (Hidden on Dashboard routes) */}
       {!isDashboardRoute && <Footer />}
+
+      {/* Scroll-to-top progress ring (public pages only) */}
+      {!isDashboardRoute && <ScrollToTopButton />}
 
     </div>
   )
