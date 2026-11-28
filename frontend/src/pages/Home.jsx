@@ -372,59 +372,96 @@ function HeroSlider() {
   )
 }
 
-// ── Drone Video Section ──────────────────────────────────────────────────
+
+// -- Drone Video Section (mobile-first redesign) ----------------------------
 function DroneVideoSection() {
   return (
-    <section className="relative bg-black overflow-hidden">
-      {/* Section label */}
-      <div className="absolute top-6 left-1/2 -translate-x-1/2 z-20">
+    <section
+      className="relative overflow-hidden"
+      style={{ background: `linear-gradient(180deg, #050508 0%, #07090e 40%, #050508 100%)` }}
+    >
+      {/* ── Top text block: always visible, never floats over video ── */}
+      <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 pt-10 pb-6 sm:pt-14 sm:pb-8 text-center">
+        {/* Badge */}
         <span
-          className="inline-flex items-center gap-2 bg-black/60 backdrop-blur-sm border border-accent/30 text-accent px-4 py-1.5 rounded-full text-[11px] font-semibold"
+          className="inline-flex items-center gap-2 bg-white/[0.05] border border-[#00f0ff]/25 text-[#00f0ff] px-4 py-1.5 rounded-full text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest mb-5"
+          style={{ fontFamily: `JetBrains Mono, monospace` }}
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-          DRONES IN ACTION — Real Use Cases
+          <span className="w-1.5 h-1.5 rounded-full bg-[#00f0ff] animate-pulse" />
+          Drones In Action — Real Use Cases
         </span>
-      </div>
 
-      {/* Video embed — 16:9 responsive */}
-      <div className="relative w-full" style={{ paddingBottom: '52%' }}>
-        <iframe
-          className="absolute inset-0 w-full h-full"
-          src="https://www.youtube.com/embed/kcfs1-ryKWE?autoplay=1&mute=1&loop=1&playlist=kcfs1-ryKWE&controls=0&showinfo=0&rel=0&iv_load_policy=3&modestbranding=1&start=0&end=20&disablekb=1&fs=0"
-          title="Drone in Action"
-          frameBorder="0"
-          allow="autoplay; encrypted-media"
-          allowFullScreen
-        />
-        {/* Full transparent blocker — prevents ALL mouse hover so YouTube never shows controls, play button, bell, or end screen */}
-        <div className="absolute inset-0 z-20" style={{ background: 'transparent', cursor: 'default' }} />
-        {/* Cover top title bar completely */}
-        <div className="absolute top-0 left-0 right-0 h-20 bg-black z-30 pointer-events-none" />
-        {/* Cover bottom "More videos" / YouTube logo end screen */}
-        <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-black to-transparent z-30 pointer-events-none" />
-        {/* Cover left side */}
-        <div className="absolute top-0 left-0 bottom-0 w-10 bg-black z-30 pointer-events-none" />
-        {/* Cover right side */}
-        <div className="absolute top-0 right-0 bottom-0 w-10 bg-black z-30 pointer-events-none" />
-      </div>
-
-      {/* Overlay text */}
-      <div className="absolute inset-0 flex flex-col items-center justify-end pb-10 z-20 pointer-events-none">
+        {/* Headline */}
         <h2
-          className="text-2xl sm:text-3xl font-bold text-white text-center tracking-tight"
+          className="text-[26px] sm:text-[40px] lg:text-[52px] font-bold text-white leading-tight tracking-tight mb-4"
+          style={{ fontFamily: `Space Grotesk, sans-serif` }}
         >
-          Drones That{' '}
-          <span style={{ color: '#5b5bd6', }}>
+          Drones That{` `}
+          <span style={{
+            background: `linear-gradient(90deg, #00f0ff, #0066ff)`,
+            WebkitBackgroundClip: `text`,
+            WebkitTextFillColor: `transparent`,
+          }}>
             Work For You
           </span>
         </h2>
-        <p className="text-[13px] text-white/50 mt-2">
-          Agriculture Spraying · Search & Rescue · Infrastructure Inspection
-        </p>
+
+        {/* Use-case pills */}
+        <div className="flex flex-wrap justify-center gap-2">
+          {[
+            { icon: `grass`,      label: `Agriculture Spraying` },
+            { icon: `emergency`,  label: `Search & Rescue` },
+            { icon: `domain`,     label: `Infrastructure Scan` },
+            { icon: `movie`,      label: `Cinematic Shoots` },
+          ].map((item) => (
+            <span
+              key={item.label}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] text-white/55 border border-white/[0.09] bg-white/[0.03]"
+              style={{ fontFamily: `JetBrains Mono, monospace` }}
+            >
+              <span className="material-symbols-outlined text-[#00f0ff]/70" style={{ fontSize: `13px`, fontVariationSettings: `"FILL" 1` }}>{item.icon}</span>
+              {item.label}
+            </span>
+          ))}
+        </div>
       </div>
+
+      {/* ── Video container ── */}
+      <div
+        className="relative mx-3 sm:mx-6 lg:mx-10 xl:mx-auto xl:max-w-[1200px] rounded-xl sm:rounded-2xl overflow-hidden"
+        style={{
+          boxShadow: `0 0 60px rgba(0,240,255,0.08), 0 20px 60px rgba(0,0,0,0.6)`,
+          border: `1px solid rgba(255,255,255,0.07)`,
+        }}
+      >
+        <div className="relative w-full" style={{ paddingBottom: `56.25%` }}>
+          <iframe
+            className="absolute inset-0 w-full h-full"
+            src="https://www.youtube.com/embed/kcfs1-ryKWE?autoplay=1&mute=1&loop=1&playlist=kcfs1-ryKWE&controls=0&showinfo=0&rel=0&iv_load_policy=3&modestbranding=1&start=0&disablekb=1&fs=0"
+            title="Drone in Action"
+            frameBorder="0"
+            allow="autoplay; encrypted-media"
+            allowFullScreen
+          />
+          {/* Click-blocker: prevents YouTube UI on hover */}
+          <div className="absolute inset-0 z-20" style={{ background: `transparent`, cursor: `default` }} />
+          {/* Top gradient — covers YouTube title bar */}
+          <div className="absolute top-0 left-0 right-0 z-30 pointer-events-none" style={{ height: `18%`, background: `linear-gradient(to bottom, #07090e 0%, transparent 100%)` }} />
+          {/* Bottom gradient — covers end screen */}
+          <div className="absolute bottom-0 left-0 right-0 z-30 pointer-events-none" style={{ height: `22%`, background: `linear-gradient(to top, #07090e 20%, transparent 100%)` }} />
+          {/* Left edge */}
+          <div className="absolute top-0 left-0 bottom-0 z-30 pointer-events-none" style={{ width: `6%`, background: `#07090e` }} />
+          {/* Right edge */}
+          <div className="absolute top-0 right-0 bottom-0 z-30 pointer-events-none" style={{ width: `6%`, background: `#07090e` }} />
+        </div>
+      </div>
+
+      {/* Bottom fade to page background */}
+      <div className="h-10 sm:h-14" style={{ background: `linear-gradient(to bottom, transparent, #050508)` }} />
     </section>
   )
 }
+
 
 // ── DJI-Style Product Showcase ────────────────────────────────────────────
 function ProductShowcase() {
