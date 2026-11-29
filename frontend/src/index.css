@@ -103,6 +103,39 @@ select option {
 @keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .animate-fadeIn { animation: fade-in 0.18s ease-out; }
 
+/* Infinite marquee scroll */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 32s linear infinite; }
+.animate-marquee:hover { animation-play-state: paused; }
+
+/* Count-up number glow pulse */
+@keyframes glow-pulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(0,240,255,0.3); }
+  50% { text-shadow: 0 0 60px rgba(0,240,255,0.7), 0 0 100px rgba(0,240,255,0.3); }
+}
+.stat-glow { animation: glow-pulse 3s ease-in-out infinite; }
+
+/* Scroll-to-top button */
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.scroll-to-top-enter { animation: fadeSlideUp 0.3s ease forwards; }
+
+/* Card shimmer sweep on hover */
+@keyframes shimmer-sweep { from { transform: translateX(-100%) skewX(-20deg); } to { transform: translateX(300%) skewX(-20deg); } }
+.card-shimmer { overflow: hidden; }
+.card-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(0,240,255,0.06) 50%, transparent 100%);
+  transform: translateX(-100%) skewX(-20deg);
+  pointer-events: none;
+}
+.card-shimmer:hover::after { animation: shimmer-sweep 0.6s ease; }
+
+/* Live ping dot */
+@keyframes live-ping { 0% { transform: scale(1); opacity: 1; } 75%, 100% { transform: scale(2.5); opacity: 0; } }
+.live-ping { animation: live-ping 1.5s cubic-bezier(0,0,0.2,1) infinite; }
+
 @media print {
   body { background: #fff !important; color: #000 !important; }
   aside, header, footer, button, .no-print { display: none !important; }
