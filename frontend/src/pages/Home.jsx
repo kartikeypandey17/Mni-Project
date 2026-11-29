@@ -900,6 +900,186 @@ function UseCasesSection() {
   )
 }
 
+// -- MagniPhy Animated Showcase ----------------------------------------------
+function MagniShowcase() {
+  const ref = useRef(null)
+  const [triggered, setTriggered] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setTriggered(true) },
+      { threshold: 0.3 }
+    )
+    if (ref.current) observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [])
+
+  const stats = [
+    { label: "8", unit: "hrs",  desc: "Battery Life",   delay: "stat-reveal-1" },
+    { label: "1.4", unit: "ft", desc: "Portability",    delay: "stat-reveal-2" },
+    { label: "2", unit: "min",  desc: "Setup Time",     delay: "stat-reveal-3" },
+  ]
+
+  return (
+    <section
+      ref={ref}
+      className="relative overflow-hidden"
+      style={{ background: "linear-gradient(180deg, #050508 0%, #07090e 60%, #050508 100%)" }}
+    >
+      {/* Background radial glow */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: "radial-gradient(ellipse 70% 60% at 50% 40%, rgba(74,225,118,0.05) 0%, transparent 70%)" }}
+      />
+
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 py-10 sm:py-16">
+        {/* Section header */}
+        <div className="text-center mb-10">
+          <span
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-[#4ae176] border border-[#4ae176]/25 bg-[#4ae176]/[0.05] mb-5"
+            style={{ fontFamily: "JetBrains Mono, monospace" }}
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4ae176] animate-pulse" />
+            Survey-Class Sensor Payload
+          </span>
+          <h2
+            className="text-[28px] sm:text-[40px] lg:text-[50px] font-bold text-white leading-tight tracking-tight"
+            style={{ fontFamily: "Space Grotesk, sans-serif" }}
+          >
+            Magnetometer{" "}
+            <span style={{
+              background: "linear-gradient(90deg, #4ae176, #00f0ff)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+            }}>
+              Suspension Rig
+            </span>
+          </h2>
+          <p className="mt-3 text-[14px] text-white/50 max-w-xl mx-auto">
+            The MagniPhy sensor stays vertically oriented at all times — zero magnetic interference, full-day endurance.
+          </p>
+        </div>
+
+        {/* Animation stage */}
+        <div
+          className="relative mx-auto rounded-2xl sm:rounded-3xl overflow-hidden"
+          style={{
+            maxWidth: "900px",
+            aspectRatio: "16/7",
+            background: "linear-gradient(180deg, #87ceeb 0%, #5ba3d9 50%, #2a6fa8 100%)",
+            border: "1px solid rgba(74,225,118,0.30)",
+            boxShadow: "0 0 0 1px rgba(0,0,0,0.8), 0 0 50px rgba(74,225,118,0.12), 0 24px 60px rgba(0,0,0,0.7)",
+          }}
+        >
+          {/* Sky gradient overlay */}
+          <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(135,206,235,0.9) 0%, rgba(91,163,217,0.95) 60%, rgba(42,111,168,1) 100%)" }} />
+
+          {/* Ground / horizon strip at bottom */}
+          <div
+            className="absolute bottom-0 left-0 right-0"
+            style={{ height: "18%", background: "linear-gradient(180deg, transparent 0%, rgba(139,115,85,0.8) 60%, rgba(101,82,60,1) 100%)" }}
+          />
+          <div
+            className="absolute bottom-0 left-0 right-0"
+            style={{ height: "10%", background: "#07090e" }}
+          />
+
+          {/* Drone + rope container — animates upward */}
+          {triggered && (
+            <div
+              className={`absolute left-1/2 -translate-x-1/2 flex flex-col items-center ${triggered ? "drone-fly-up drone-hovering" : ""}`}
+              style={{ bottom: "10%", width: "180px" }}
+            >
+              {/* Drone image */}
+              <img
+                src="/drone-magni-showcase.jpg"
+                alt="Drone flying up"
+                className="w-full object-contain drop-shadow-2xl"
+                style={{ filter: "drop-shadow(0 8px 24px rgba(0,0,0,0.6))" }}
+              />
+              {/* Rope / suspension cable */}
+              <div
+                className={triggered ? "drone-rope" : ""}
+                style={{
+                  width: "2px",
+                  height: "80px",
+                  background: "linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.3))",
+                  transformOrigin: "top",
+                }}
+              />
+              {/* Sensor payload */}
+              <div
+                className="w-5 h-5 rounded-full"
+                style={{ background: "rgba(0,0,0,0.75)", border: "1px solid rgba(255,255,255,0.3)", boxShadow: "0 2px 8px rgba(0,0,0,0.5)" }}
+              />
+            </div>
+          )}
+
+          {/* Stats — fade in one by one as drone rises */}
+          <div className="absolute right-6 sm:right-10 top-1/2 -translate-y-1/2 flex flex-col gap-5">
+            {stats.map((s, i) => (
+              <div
+                key={s.label}
+                className={`text-right ${triggered ? s.delay : "opacity-0"}`}
+              >
+                <div
+                  className="text-[32px] sm:text-[44px] font-bold leading-none"
+                  style={{ fontFamily: "Space Grotesk, sans-serif", color: "rgba(0,0,0,0.85)" }}
+                >
+                  {s.label}
+                  <span className="text-[14px] sm:text-[18px] font-normal ml-1 opacity-70">/{s.unit}</span>
+                </div>
+                <div
+                  className="text-[11px] sm:text-[13px] font-semibold uppercase tracking-wider opacity-60"
+                  style={{ fontFamily: "JetBrains Mono, monospace", color: "rgba(0,0,0,0.75)" }}
+                >
+                  {s.desc}
+                </div>
+                {i < stats.length - 1 && (
+                  <div className="mt-3 border-t border-black/20 w-24 ml-auto" />
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom pill stats bar */}
+          <div
+            className="absolute bottom-0 left-0 right-0 flex gap-2 sm:gap-4 px-4 py-2 justify-center"
+            style={{ background: "rgba(5,5,8,0.88)", borderTop: "1px solid rgba(74,225,118,0.2)" }}
+          >
+            {stats.map((s) => (
+              <div
+                key={s.label}
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-lg ${triggered ? s.delay : "opacity-0"}`}
+                style={{ background: "rgba(74,225,118,0.08)", border: "1px solid rgba(74,225,118,0.2)" }}
+              >
+                <span className="text-[14px] sm:text-[16px] font-bold text-[#4ae176]" style={{ fontFamily: "Space Grotesk, sans-serif" }}>{s.label} {s.unit}</span>
+                <span className="text-[10px] text-white/40 lowercase" style={{ fontFamily: "JetBrains Mono, monospace" }}>{s.desc.toLowerCase()}</span>
+              </div>
+            ))}
+          </div>
+
+        </div>
+
+        {/* Feature bullets below */}
+        <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+          {[
+            { icon: "battery_full",  text: "8-hr endurance" },
+            { icon: "straighten",    text: "1.4 ft compact" },
+            { icon: "timer",         text: "2-min setup" },
+            { icon: "hub",           text: "Zero interference" },
+          ].map((f) => (
+            <div key={f.text} className="flex items-center gap-2 text-white/60 text-[13px]">
+              <span className="material-symbols-outlined text-[#4ae176]" style={{ fontSize: "16px", fontVariationSettings: "\"FILL\" 1" }}>{f.icon}</span>
+              {f.text}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // ── Main Home ─────────────────────────────────────────────────────────────
 // ── Animated Count-Up Hook ────────────────────────────────────────────────────
 function useCountUp(target, duration, startTrigger) {
@@ -1231,127 +1411,8 @@ function Home() {
         </div>
       </section>
 
-      {/* -- MAGNI SHOWCASE ---------------------------------------------------- */}
-      <section
-        className="relative overflow-hidden"
-        style={{ background: "linear-gradient(180deg, #050508 0%, #07090e 50%, #050508 100%)" }}
-      >
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 py-10 sm:py-16">
-          <div className="flex flex-col lg:flex-row-reverse items-center gap-8 lg:gap-14">
-
-            {/* Image (right on desktop, top on mobile) */}
-            <div className="relative w-full lg:w-1/2 flex-shrink-0">
-              <div
-                className="absolute inset-0 rounded-3xl blur-[60px] pointer-events-none"
-                style={{ background: "radial-gradient(ellipse at center, rgba(74,225,118,0.10) 0%, transparent 70%)" }}
-              />
-              <div
-                className="relative rounded-2xl sm:rounded-3xl overflow-hidden"
-                style={{
-                  border: "1px solid rgba(74,225,118,0.25)",
-                  boxShadow: "0 0 0 1px rgba(0,0,0,0.8), 0 0 40px rgba(74,225,118,0.10), 0 24px 60px rgba(0,0,0,0.7)",
-                  background: "#07090e",
-                }}
-              >
-                <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9" }}>
-                  <img
-                    src="/drone-magni-showcase.jpg"
-                    alt="Drone with MagniPhy Magnetometer suspension"
-                    className="absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: "center 25%" }}
-                  />
-                  <div
-                    className="absolute bottom-0 left-0 right-0 pointer-events-none"
-                    style={{ height: "35%", background: "linear-gradient(to top, #07090e 30%, transparent 100%)" }}
-                  />
-                  {/* Spec pills */}
-                  <div className="absolute bottom-4 left-4 right-4 flex gap-2 flex-wrap">
-                    {[
-                      { label: "8 hrs",   sub: "battery life" },
-                      { label: "1.4 ft",  sub: "portability" },
-                      { label: "2 min",   sub: "setup time" },
-                    ].map((s) => (
-                      <div
-                        key={s.label}
-                        className="flex flex-col px-3 py-1.5 rounded-xl backdrop-blur-sm"
-                        style={{ background: "rgba(5,5,8,0.80)", border: "1px solid rgba(74,225,118,0.30)" }}
-                      >
-                        <span className="text-[15px] sm:text-[18px] font-bold text-[#4ae176] leading-tight" style={{ fontFamily: "Space Grotesk, sans-serif" }}>{s.label}</span>
-                        <span className="text-[10px] text-white/45 leading-tight" style={{ fontFamily: "JetBrains Mono, monospace" }}>{s.sub}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Text (left on desktop, bottom on mobile) */}
-            <div className="w-full lg:w-1/2 space-y-5">
-              <span
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-[#4ae176] border border-[#4ae176]/25 bg-[#4ae176]/[0.05]"
-                style={{ fontFamily: "JetBrains Mono, monospace" }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#4ae176] animate-pulse" />
-                Survey-Class Sensor Payload
-              </span>
-
-              <h2
-                className="text-[28px] sm:text-[38px] lg:text-[46px] font-bold text-white leading-tight tracking-tight"
-                style={{ fontFamily: "Space Grotesk, sans-serif" }}
-              >
-                Magnetometer{" "}
-                <span style={{
-                  background: "linear-gradient(90deg, #4ae176, #00f0ff)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}>
-                  Suspension Rig
-                </span>
-              </h2>
-
-              <p className="text-[14px] sm:text-[15px] text-white/55 leading-relaxed max-w-lg">
-                The MagniPhy sensor rig keeps the magnetometer vertically oriented at all times — it does not produce lift when moved relative to wind, enabling ultra-precise geophysical surveys.
-              </p>
-
-              <ul className="space-y-3">
-                {[
-                  { icon: "battery_full",   text: "8-hour battery life — full-day survey missions" },
-                  { icon: "straighten",     text: "1.4 ft compact footprint for fast transport" },
-                  { icon: "timer",          text: "2-minute field setup, no tools required" },
-                  { icon: "hub",            text: "Zero magnetic interference with sensor orientation" },
-                ].map((feat) => (
-                  <li key={feat.text} className="flex items-start gap-3">
-                    <span
-                      className="material-symbols-outlined flex-shrink-0 text-[#4ae176]"
-                      style={{ fontSize: "18px", fontVariationSettings: "\"FILL\" 1", marginTop: "2px" }}
-                    >{feat.icon}</span>
-                    <span className="text-[13px] sm:text-[14px] text-white/65 leading-snug">{feat.text}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap gap-3 pt-1">
-                <a
-                  href="/drones"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-[13px] font-bold text-[#001a2e] transition-all hover:opacity-90 hover:scale-[1.02]"
-                  style={{ background: "linear-gradient(90deg, #4ae176, #00f0ff)" }}
-                >
-                  <span className="material-symbols-outlined" style={{ fontSize: "16px" }}>sensors</span>
-                  Explore Survey Drones
-                </a>
-                <a
-                  href="/drones"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-[13px] font-semibold text-white/70 border border-white/15 hover:border-[#4ae176]/40 hover:text-white transition-all"
-                >
-                  More Details
-                  <span className="material-symbols-outlined" style={{ fontSize: "16px" }}>arrow_forward</span>
-                </a>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
+      {/* -- MAGNI ANIMATED SHOWCASE ------------------------------------------ */}
+      <MagniShowcase />
 
       {/* ── CTA SECTION ─────────────────────────────────────────────────── */}
       <section className="relative py-14 overflow-hidden bg-canvas">
