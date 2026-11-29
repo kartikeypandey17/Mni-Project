@@ -15,13 +15,14 @@ function ShopCard({ shop }) {
         <img
           src={coverImage}
           alt={shop.name}
-          className="w-full h-full object-cover transition-transform duration-500 opacity-70"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
           onError={(e) => {
             e.target.src = 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400&q=80'
           }}
         />
-        <div className="absolute inset-0 bg-surface " />
+        {/* Dark gradient overlay — keeps text readable without hiding image */}
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(9,9,11,0.55) 0%, transparent 60%)' }} />
 
         {/* Rating */}
         <div

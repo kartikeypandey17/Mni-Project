@@ -305,7 +305,7 @@ export const featuredShops = [
     reviewsCount: 124,
     availableDrones: 28,
     description: 'Premier camera drone rentals and licensed pilot assistance for film, real estate, and events.',
-    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=80',
     verified: true
   },
   {
@@ -316,7 +316,7 @@ export const featuredShops = [
     reviewsCount: 92,
     availableDrones: 45,
     description: 'Specialized thermal inspection, agriculture payload rigs, and RTK surveying equipment.',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1527977966376-1c8408f9f108?auto=format&fit=crop&w=800&q=80',
     verified: true
   },
   {
@@ -327,7 +327,7 @@ export const featuredShops = [
     reviewsCount: 64,
     availableDrones: 32,
     description: 'High-end cinema gear, extra flight batteries, and quick 24-hour delivery across the Bay Area.',
-    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80',
     verified: true
   },
   {
@@ -338,7 +338,7 @@ export const featuredShops = [
     reviewsCount: 51,
     availableDrones: 19,
     description: 'Flexible weekend rentals, FPV freestyle kits, and customized enterprise drone fleet rentals.',
-    image: 'https://images.unsplash.com/photo-1554469384-e58fac16e23a?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1521405924368-64c5b84bec60?auto=format&fit=crop&w=800&q=80',
     verified: true
   }
 ]
