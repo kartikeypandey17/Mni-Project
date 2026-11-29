@@ -984,33 +984,106 @@ function MagniShowcase() {
             style={{ height: "10%", background: "#07090e" }}
           />
 
-          {/* Drone + rope container — animates upward */}
+          {/* SVG Hexacopter Drone + rope — animates upward */}
           {triggered && (
             <div
               className={`absolute left-1/2 -translate-x-1/2 flex flex-col items-center ${triggered ? "drone-fly-up drone-hovering" : ""}`}
-              style={{ bottom: "10%", width: "180px" }}
+              style={{ bottom: "10%", width: "200px" }}
             >
-              {/* Drone image */}
-              <img
-                src="/drone-magni-showcase.jpg"
-                alt="Drone flying up"
-                className="w-full object-contain drop-shadow-2xl"
-                style={{ filter: "drop-shadow(0 8px 24px rgba(0,0,0,0.6))" }}
-              />
-              {/* Rope / suspension cable */}
+              {/* ── SVG Hexacopter ── */}
+              <svg viewBox="0 0 200 130" width="200" height="130" xmlns="http://www.w3.org/2000/svg" style={{ overflow: "visible", filter: "drop-shadow(0 12px 32px rgba(0,0,0,0.5))" }}>
+                <defs>
+                  <radialGradient id="bodyGrad" cx="50%" cy="40%" r="60%">
+                    <stop offset="0%" stopColor="#2a2a3a"/>
+                    <stop offset="100%" stopColor="#0d0d14"/>
+                  </radialGradient>
+                  <radialGradient id="motorGrad" cx="50%" cy="30%" r="60%">
+                    <stop offset="0%" stopColor="#444"/>
+                    <stop offset="100%" stopColor="#111"/>
+                  </radialGradient>
+                  <filter id="glow">
+                    <feGaussianBlur stdDeviation="2" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+
+                {/* ── 6 arms radiating from center ── */}
+                {[0,60,120,180,240,300].map((angle, i) => {
+                  const rad = (angle * Math.PI) / 180
+                  const x2 = 100 + Math.cos(rad) * 62
+                  const y2 = 65 + Math.sin(rad) * 42
+                  return (
+                    <line key={i}
+                      x1="100" y1="65"
+                      x2={x2} y2={y2}
+                      stroke="#333" strokeWidth="4" strokeLinecap="round"
+                    />
+                  )
+                })}
+
+                {/* ── Central body ── */}
+                <ellipse cx="100" cy="65" rx="22" ry="14" fill="url(#bodyGrad)" stroke="#444" strokeWidth="1.5"/>
+                {/* Body top dome */}
+                <ellipse cx="100" cy="60" rx="14" ry="8" fill="#1e1e2e" stroke="#555" strokeWidth="1"/>
+                {/* LED status light */}
+                <circle cx="100" cy="58" r="2.5" fill="#00f0ff" style={{ filter: "drop-shadow(0 0 4px #00f0ff)" }}/>
+                {/* Body bottom */}
+                <ellipse cx="100" cy="70" rx="18" ry="8" fill="#141420" stroke="#333" strokeWidth="1"/>
+
+                {/* ── 6 motor pods + spinning propellers ── */}
+                {[0,60,120,180,240,300].map((angle, i) => {
+                  const rad = (angle * Math.PI) / 180
+                  const mx = 100 + Math.cos(rad) * 62
+                  const my = 65 + Math.sin(rad) * 42
+                  const spinStyle = {
+                    transformOrigin: `${mx}px ${my}px`,
+                    animation: `propeller-spin ${i % 2 === 0 ? "0.3s" : "0.35s"} linear infinite`,
+                  }
+                  return (
+                    <g key={i}>
+                      {/* Motor pod */}
+                      <circle cx={mx} cy={my} r="7" fill="url(#motorGrad)" stroke="#555" strokeWidth="1"/>
+                      <circle cx={mx} cy={my} r="3" fill="#222" stroke="#666" strokeWidth="0.5"/>
+                      {/* Propeller blades */}
+                      <g style={spinStyle}>
+                        <ellipse cx={mx} cy={my - 10} rx="3.5" ry="10" fill="rgba(100,180,255,0.35)" stroke="rgba(100,180,255,0.6)" strokeWidth="0.5" transform={`rotate(0,${mx},${my})`}/>
+                        <ellipse cx={mx} cy={my + 10} rx="3.5" ry="10" fill="rgba(100,180,255,0.35)" stroke="rgba(100,180,255,0.6)" strokeWidth="0.5" transform={`rotate(0,${mx},${my})`}/>
+                      </g>
+                    </g>
+                  )
+                })}
+
+                {/* ── Landing gear legs ── */}
+                <line x1="85" y1="77" x2="80" y2="92" stroke="#333" strokeWidth="2.5" strokeLinecap="round"/>
+                <line x1="115" y1="77" x2="120" y2="92" stroke="#333" strokeWidth="2.5" strokeLinecap="round"/>
+                <line x1="78" y1="92" x2="84" y2="92" stroke="#333" strokeWidth="2.5" strokeLinecap="round"/>
+                <line x1="116" y1="92" x2="122" y2="92" stroke="#333" strokeWidth="2.5" strokeLinecap="round"/>
+
+                {/* ── Camera gimbal ── */}
+                <line x1="100" y1="78" x2="100" y2="88" stroke="#444" strokeWidth="2"/>
+                <circle cx="100" cy="93" r="6" fill="#1a1a2a" stroke="#555" strokeWidth="1.5"/>
+                <circle cx="100" cy="93" r="3.5" fill="#0a0a14" stroke="#00f0ff" strokeWidth="0.8" style={{ filter: "drop-shadow(0 0 3px #00f0ff)" }}/>
+                <circle cx="100" cy="93" r="1.5" fill="#00f0ff" opacity="0.8"/>
+              </svg>
+
+              {/* Suspension cable */}
               <div
                 className={triggered ? "drone-rope" : ""}
                 style={{
                   width: "2px",
-                  height: "80px",
-                  background: "linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.3))",
+                  height: "90px",
+                  background: "linear-gradient(to bottom, rgba(50,50,70,0.9), rgba(50,50,70,0.3))",
                   transformOrigin: "top",
                 }}
               />
-              {/* Sensor payload */}
+              {/* Magnetometer sensor pod */}
               <div
-                className="w-5 h-5 rounded-full"
-                style={{ background: "rgba(0,0,0,0.75)", border: "1px solid rgba(255,255,255,0.3)", boxShadow: "0 2px 8px rgba(0,0,0,0.5)" }}
+                style={{
+                  width: "24px", height: "24px", borderRadius: "50%",
+                  background: "radial-gradient(circle at 35% 35%, #2a2a3a, #0d0d14)",
+                  border: "1.5px solid rgba(74,225,118,0.6)",
+                  boxShadow: "0 0 10px rgba(74,225,118,0.4)",
+                }}
               />
             </div>
           )}
