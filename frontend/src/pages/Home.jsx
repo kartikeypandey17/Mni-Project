@@ -463,6 +463,143 @@ function DroneVideoSection() {
 }
 
 
+
+// -- Drone Hex Showcase (image section after video) -------------------------
+function DroneHexShowcase() {
+  const specs = [
+    { label: "1 hr",  sub: "with 10 kg payload" },
+    { label: "5 hrs", sub: "no-payload endurance" },
+    { label: "10 kg", sub: "max lift capacity" },
+  ]
+  const features = [
+    { icon: "flight_takeoff", text: "5-hour endurance in no-payload configuration" },
+    { icon: "camera",         text: "Gimbal-stabilised 4K + thermal dual optics" },
+    { icon: "shield",         text: "Redundant 6-motor fail-safe flight system" },
+    { icon: "location_on",   text: "RTK GPS precision — 2 cm positioning accuracy" },
+  ]
+  return (
+    <section
+      className="relative overflow-hidden"
+      style={{ background: "linear-gradient(180deg, #050508 0%, #07090e 50%, #050508 100%)" }}
+    >
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 py-10 sm:py-16">
+        <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-14">
+
+          {/* Left image */}
+          <div className="relative w-full lg:w-1/2 flex-shrink-0">
+            <div
+              className="absolute inset-0 rounded-3xl blur-[60px] pointer-events-none"
+              style={{ background: "radial-gradient(ellipse at center, rgba(0,240,255,0.12) 0%, transparent 70%)" }}
+            />
+            <div
+              className="relative rounded-2xl sm:rounded-3xl overflow-hidden"
+              style={{
+                border: "1px solid rgba(0,240,255,0.35)",
+                boxShadow: "0 0 0 1px rgba(0,0,0,0.8), 0 0 40px rgba(0,240,255,0.15), 0 24px 60px rgba(0,0,0,0.7)",
+                background: "#07090e",
+              }}
+            >
+              {/* Fixed aspect box so object-cover crops the yellow top bar out */}
+              <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9" }}>
+                <img
+                  src="/drone-hex-showcase.jpg"
+                  alt="Heavy-lift hexacopter drone with gimbal camera"
+                  className="absolute inset-0 w-full h-full object-cover"
+                  style={{ objectPosition: "center 30%" }}
+                />
+              </div>
+              {/* Bottom gradient hides the original image spec text */}
+              <div
+                className="absolute bottom-0 left-0 right-0 pointer-events-none"
+                style={{ height: "40%", background: "linear-gradient(to top, #07090e 40%, transparent 100%)" }}
+              />
+              {/* Spec pills */}
+              <div className="absolute bottom-4 left-4 right-4 flex gap-2 flex-wrap">
+                {specs.map((s) => (
+                  <div
+                    key={s.label}
+                    className="flex flex-col px-3 py-1.5 rounded-xl backdrop-blur-sm"
+                    style={{ background: "rgba(5,5,8,0.80)", border: "1px solid rgba(0,240,255,0.25)" }}
+                  >
+                    <span
+                      className="text-[15px] sm:text-[18px] font-bold text-[#00f0ff] leading-tight"
+                      style={{ fontFamily: "Space Grotesk, sans-serif" }}
+                    >{s.label}</span>
+                    <span
+                      className="text-[10px] text-white/45 leading-tight"
+                      style={{ fontFamily: "JetBrains Mono, monospace" }}
+                    >{s.sub}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right text */}
+          <div className="w-full lg:w-1/2 space-y-5">
+            <span
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-[#00f0ff] border border-[#00f0ff]/25 bg-[#00f0ff]/[0.05]"
+              style={{ fontFamily: "JetBrains Mono, monospace" }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00f0ff] animate-pulse" />
+              Heavy-Lift Class
+            </span>
+
+            <h2
+              className="text-[28px] sm:text-[38px] lg:text-[46px] font-bold text-white leading-tight tracking-tight"
+              style={{ fontFamily: "Space Grotesk, sans-serif" }}
+            >
+              Built for the{" "}
+              <span style={{
+                background: "linear-gradient(90deg, #00f0ff, #0066ff)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+              }}>
+                Hardest Missions
+              </span>
+            </h2>
+
+            <p className="text-[14px] sm:text-[15px] text-white/55 leading-relaxed max-w-lg">
+              Our industrial hexacopter fleet carries thermal cameras, LiDAR sensors, and heavy payloads up to 10 kg — trusted by survey teams, emergency responders, and filmmakers across India.
+            </p>
+
+            <ul className="space-y-3">
+              {features.map((feat) => (
+                <li key={feat.text} className="flex items-start gap-3">
+                  <span
+                    className="material-symbols-outlined flex-shrink-0 text-[#00f0ff]"
+                    style={{ fontSize: "18px", fontVariationSettings: "\"FILL\" 1", marginTop: "2px" }}
+                  >{feat.icon}</span>
+                  <span className="text-[13px] sm:text-[14px] text-white/65 leading-snug">{feat.text}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-wrap gap-3 pt-1">
+              <a
+                href="/drones"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-[13px] font-bold text-[#001a2e] transition-all hover:opacity-90 hover:scale-[1.02]"
+                style={{ background: "linear-gradient(90deg, #00f0ff, #0066ff)" }}
+              >
+                <span className="material-symbols-outlined" style={{ fontSize: "16px" }}>flight_takeoff</span>
+                Browse Heavy-Lift Drones
+              </a>
+              <a
+                href="/drones"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-[13px] font-semibold text-white/70 border border-white/15 hover:border-[#00f0ff]/40 hover:text-white transition-all"
+              >
+                View All Specs
+                <span className="material-symbols-outlined" style={{ fontSize: "16px" }}>arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // ── DJI-Style Product Showcase ────────────────────────────────────────────
 function ProductShowcase() {
   const scrollRef = useRef(null)
@@ -893,6 +1030,9 @@ function Home() {
 
       {/* ── DRONE VIDEO ─────────────────────────────────────────────────── */}
       <DroneVideoSection />
+
+      {/* ── DRONE HEX SHOWCASE ───────────────────────────────────────────── */}
+      <DroneHexShowcase />
 
       {/* ── PRODUCT SHOWCASE (DJI-style horizontal cards) ───────────────── */}
       <ProductShowcase />
