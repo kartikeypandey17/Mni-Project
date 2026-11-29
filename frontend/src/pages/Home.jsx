@@ -904,11 +904,12 @@ function UseCasesSection() {
 function MagniShowcase() {
   const ref = useRef(null)
   const [triggered, setTriggered] = useState(false)
+  const [runKey, setRunKey] = useState(0)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) setTriggered(true) },
-      { threshold: 0.3 }
+      { threshold: 0.25 }
     )
     if (ref.current) observer.observe(ref.current)
     return () => observer.disconnect()
@@ -962,34 +963,66 @@ function MagniShowcase() {
 
         {/* Animation stage */}
         <div
-          className="relative mx-auto rounded-2xl sm:rounded-3xl overflow-hidden"
+          key={runKey}
+          className="relative mx-auto rounded-2xl sm:rounded-3xl overflow-hidden min-h-[320px] sm:min-h-[380px]"
           style={{
             maxWidth: "900px",
-            aspectRatio: "16/7",
-            background: "linear-gradient(180deg, #87ceeb 0%, #5ba3d9 50%, #2a6fa8 100%)",
+            aspectRatio: "16/8",
+            background: "linear-gradient(180deg, #87ceeb 0%, #5ba3d9 52%, #2a6fa8 100%)",
             border: "1px solid rgba(74,225,118,0.30)",
             boxShadow: "0 0 0 1px rgba(0,0,0,0.8), 0 0 50px rgba(74,225,118,0.12), 0 24px 60px rgba(0,0,0,0.7)",
           }}
         >
           {/* Sky gradient overlay */}
-          <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(135,206,235,0.9) 0%, rgba(91,163,217,0.95) 60%, rgba(42,111,168,1) 100%)" }} />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(135,206,235,0.92) 0%, rgba(91,163,217,0.95) 58%, rgba(42,111,168,1) 100%)" }} />
 
-          {/* Ground / horizon strip at bottom */}
-          <div
-            className="absolute bottom-0 left-0 right-0"
-            style={{ height: "18%", background: "linear-gradient(180deg, transparent 0%, rgba(139,115,85,0.8) 60%, rgba(101,82,60,1) 100%)" }}
-          />
-          <div
-            className="absolute bottom-0 left-0 right-0"
-            style={{ height: "10%", background: "#07090e" }}
-          />
+          {/* Replay Flight button */}
+          <button
+            type="button"
+            onClick={() => { setTriggered(true); setRunKey((k) => k + 1) }}
+            className="absolute top-3 left-3 sm:top-4 sm:left-4 z-30 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold text-white/90 hover:text-white transition-all cursor-pointer backdrop-blur-md"
+            style={{ background: "rgba(5,5,8,0.55)", border: "1px solid rgba(255,255,255,0.2)", fontFamily: "JetBrains Mono, monospace" }}
+          >
+            <span className="material-symbols-outlined text-[#4ae176]" style={{ fontSize: "14px" }}>replay</span>
+            Replay Takeoff
+          </button>
 
-          {/* SVG Hexacopter Drone + rope — animates upward */}
+          {/* Realistic layered hills & ground terrain at bottom */}
+          <svg
+            viewBox="0 0 900 160"
+            preserveAspectRatio="none"
+            className="absolute left-0 right-0 w-full pointer-events-none"
+            style={{ bottom: "36px", height: "34%" }}
+          >
+            {/* Distant mountain ridge */}
+            <path d="M0,95 Q150,45 310,82 T620,72 T900,88 L900,160 L0,160 Z" fill="rgba(120,108,86,0.55)" />
+            {/* Mid rolling hills */}
+            <path d="M0,115 Q200,72 410,105 T760,92 L900,108 L900,160 L0,160 Z" fill="rgba(96,82,58,0.85)" />
+            {/* Foreground ground */}
+            <path d="M0,132 Q240,118 450,126 T900,128 L900,160 L0,160 Z" fill="#3a3327" />
+          </svg>
+
+          {/* Ground launchpad & shadow that shrinks as drone lifts off */}
+          <div className="absolute left-1/2 -translate-x-1/2 pointer-events-none flex flex-col items-center" style={{ bottom: "42px" }}>
+            <div
+              className="w-28 h-3 rounded-full"
+              style={{ background: "radial-gradient(ellipse, rgba(74,225,118,0.35) 0%, rgba(20,25,30,0.8) 65%, transparent 100%)", border: "1px solid rgba(74,225,118,0.25)" }}
+            />
+            {triggered && (
+              <div
+                className="ground-shadow-lift w-24 h-2.5 rounded-full -mt-2.5"
+                style={{ background: "radial-gradient(ellipse, rgba(0,0,0,0.75) 0%, transparent 70%)" }}
+              />
+            )}
+          </div>
+
+          {/* SVG Hexacopter Drone + rope — lifts off from ground upward */}
           {triggered && (
             <div
-              className={`absolute left-1/2 -translate-x-1/2 flex flex-col items-center ${triggered ? "drone-fly-up drone-hovering" : ""}`}
-              style={{ bottom: "10%", width: "200px" }}
+              className="absolute left-1/2 -translate-x-1/2 drone-fly-up"
+              style={{ bottom: "70px", width: "200px" }}
             >
+              <div className="flex flex-col items-center drone-hovering">
               {/* ── SVG Hexacopter ── */}
               <svg viewBox="0 0 200 130" width="200" height="130" xmlns="http://www.w3.org/2000/svg" style={{ overflow: "visible", filter: "drop-shadow(0 12px 32px rgba(0,0,0,0.5))" }}>
                 <defs>
@@ -1085,31 +1118,33 @@ function MagniShowcase() {
                   boxShadow: "0 0 10px rgba(74,225,118,0.4)",
                 }}
               />
+              </div>
             </div>
           )}
 
-          {/* Stats — fade in one by one as drone rises */}
-          <div className="absolute right-6 sm:right-10 top-1/2 -translate-y-1/2 flex flex-col gap-5">
+          {/* Stats — pop in one by one as drone lifts upward */}
+          <div className="absolute right-4 sm:right-10 top-1/2 -translate-y-1/2 flex flex-col gap-4 sm:gap-5 z-20">
             {stats.map((s, i) => (
               <div
                 key={s.label}
-                className={`text-right ${triggered ? s.delay : "opacity-0"}`}
+                className={`text-right px-3 py-1.5 rounded-xl backdrop-blur-sm ${triggered ? s.delay : "opacity-0"}`}
+                style={{ background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.28)" }}
               >
                 <div
-                  className="text-[32px] sm:text-[44px] font-bold leading-none"
-                  style={{ fontFamily: "Space Grotesk, sans-serif", color: "rgba(0,0,0,0.85)" }}
+                  className="text-[26px] sm:text-[42px] font-bold leading-none"
+                  style={{ fontFamily: "Space Grotesk, sans-serif", color: "rgba(10,14,20,0.92)" }}
                 >
                   {s.label}
-                  <span className="text-[14px] sm:text-[18px] font-normal ml-1 opacity-70">/{s.unit}</span>
+                  <span className="text-[13px] sm:text-[18px] font-normal ml-1 opacity-75">/{s.unit}</span>
                 </div>
                 <div
-                  className="text-[11px] sm:text-[13px] font-semibold uppercase tracking-wider opacity-60"
-                  style={{ fontFamily: "JetBrains Mono, monospace", color: "rgba(0,0,0,0.75)" }}
+                  className="text-[10px] sm:text-[12px] font-bold uppercase tracking-wider mt-0.5"
+                  style={{ fontFamily: "JetBrains Mono, monospace", color: "rgba(10,14,20,0.75)" }}
                 >
                   {s.desc}
                 </div>
                 {i < stats.length - 1 && (
-                  <div className="mt-3 border-t border-black/20 w-24 ml-auto" />
+                  <div className="mt-2 border-t border-black/15 w-20 ml-auto" />
                 )}
               </div>
             ))}
