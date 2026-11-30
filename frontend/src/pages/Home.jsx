@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import DroneCard from '../components/DroneCard'
 import ShopCard from '../components/ShopCard'
+import { Hero as AnimatedHero } from '@/components/ui/animated-hero'
 import droneService from '../services/droneService'
 import { normalizeDrone } from '../lib/format'
 import {
@@ -1516,48 +1517,8 @@ function Home() {
       {/* -- MAGNI ANIMATED SHOWCASE ------------------------------------------ */}
       <MagniShowcase />
 
-      {/* ── CTA SECTION ─────────────────────────────────────────────────── */}
-      <section className="relative py-14 overflow-hidden bg-canvas">
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] rounded-full blur-[150px] pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse, rgba(91,91,214,0.08) 0%, transparent 70%)' }}
-        />
-        <div className="relative max-w-4xl mx-auto px-6 sm:px-10 lg:px-16 text-center">
-          <span
-            className="inline-flex items-center gap-2 border border-white/10 text-white/50 px-4 py-1.5 rounded-full text-[11px] font-semibold mb-6"
-          >
-            <span className="material-symbols-outlined" style={{ fontSize: '14px', fontVariationSettings: "'FILL' 1" }}>bolt</span>
-            Ready to Launch?
-          </span>
-          <h2
-            className="text-[42px] sm:text-[56px] font-bold text-white tracking-tight leading-tight mb-5"
-          >
-            Take Your Next{' '}
-            <span style={{ color: '#5b5bd6', }}>
-              Flight
-            </span>{' '}
-            Today
-          </h2>
-          <p className="text-[16px] text-white/35 leading-relaxed mb-5 max-w-2xl mx-auto">
-            Join thousands of pilots and businesses discovering top drone technology through DroneHub.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              to="/drones"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-fg text-canvas font-bold text-[14px] transition-all hover:opacity-90 active:scale-95"
-            >
-              <span className="material-symbols-outlined" style={{ fontSize: '18px', fontVariationSettings: "'FILL' 1" }}>flight_takeoff</span>
-              Explore Drones
-            </Link>
-            <Link
-              to="/auth/register"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/15 hover:border-white/30 bg-white/3 hover:bg-white/8 text-white font-semibold text-[14px] transition-all active:scale-95"
-            >
-              Create Free Account
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* ── ANIMATED DRONE HERO CTA (framer-motion spring finale) ─────────── */}
+      <AnimatedHero />
 
     </div>
   )
