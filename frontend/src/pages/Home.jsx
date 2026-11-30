@@ -973,10 +973,8 @@ function MagniShowcase() {
         {/* Animation stage */}
         <div
           key={runKey}
-          className="relative mx-auto rounded-2xl sm:rounded-3xl overflow-hidden min-h-[320px] sm:min-h-[380px]"
+          className="relative w-full max-w-[900px] mx-auto rounded-2xl sm:rounded-3xl overflow-hidden h-[340px] sm:h-[410px] md:h-[440px]"
           style={{
-            maxWidth: "900px",
-            aspectRatio: "16/8",
             background: "linear-gradient(180deg, #87ceeb 0%, #5ba3d9 52%, #2a6fa8 100%)",
             border: "1px solid rgba(74,225,118,0.30)",
             boxShadow: "0 0 0 1px rgba(0,0,0,0.8), 0 0 50px rgba(74,225,118,0.12), 0 24px 60px rgba(0,0,0,0.7)",
@@ -1001,14 +999,14 @@ function MagniShowcase() {
           </svg>
 
           {/* Ground launchpad & shadow that shrinks as drone lifts off */}
-          <div className="absolute left-1/2 -translate-x-1/2 pointer-events-none flex flex-col items-center" style={{ bottom: "42px" }}>
+          <div className="absolute left-[32%] sm:left-1/2 -translate-x-1/2 pointer-events-none flex flex-col items-center bottom-[46px] sm:bottom-[42px]">
             <div
-              className="w-28 h-3 rounded-full"
+              className="w-20 sm:w-28 h-2.5 sm:h-3 rounded-full"
               style={{ background: "radial-gradient(ellipse, rgba(74,225,118,0.35) 0%, rgba(20,25,30,0.8) 65%, transparent 100%)", border: "1px solid rgba(74,225,118,0.25)" }}
             />
             {triggered && (
               <div
-                className="ground-shadow-lift w-24 h-2.5 rounded-full -mt-2.5"
+                className="ground-shadow-lift w-16 sm:w-24 h-2 sm:h-2.5 rounded-full -mt-2 sm:-mt-2.5"
                 style={{ background: "radial-gradient(ellipse, rgba(0,0,0,0.75) 0%, transparent 70%)" }}
               />
             )}
@@ -1017,12 +1015,11 @@ function MagniShowcase() {
           {/* SVG Hexacopter Drone + rope — lifts off from ground upward */}
           {triggered && (
             <div
-              className="absolute left-1/2 -translate-x-1/2 drone-fly-up"
-              style={{ bottom: "70px", width: "200px" }}
+              className="absolute left-[32%] sm:left-1/2 -translate-x-1/2 drone-fly-up w-[140px] sm:w-[200px] bottom-[68px] sm:bottom-[70px]"
             >
               <div className="flex flex-col items-center drone-hovering">
               {/* ── SVG Hexacopter ── */}
-              <svg viewBox="0 0 200 130" width="200" height="130" xmlns="http://www.w3.org/2000/svg" style={{ overflow: "visible", filter: "drop-shadow(0 12px 32px rgba(0,0,0,0.5))" }}>
+              <svg viewBox="0 0 200 130" className="w-[140px] sm:w-[200px] h-auto" xmlns="http://www.w3.org/2000/svg" style={{ overflow: "visible", filter: "drop-shadow(0 12px 32px rgba(0,0,0,0.5))" }}>
                 <defs>
                   <radialGradient id="bodyGrad" cx="50%" cy="40%" r="60%">
                     <stop offset="0%" stopColor="#2a2a3a"/>
@@ -1099,18 +1096,17 @@ function MagniShowcase() {
 
               {/* Suspension cable */}
               <div
-                className={triggered ? "drone-rope" : ""}
+                className={`h-[56px] sm:h-[90px] ${triggered ? "drone-rope" : ""}`}
                 style={{
                   width: "2px",
-                  height: "90px",
                   background: "linear-gradient(to bottom, rgba(50,50,70,0.9), rgba(50,50,70,0.3))",
                   transformOrigin: "top",
                 }}
               />
               {/* Magnetometer sensor pod */}
               <div
+                className="w-4 h-4 sm:w-6 sm:h-6 rounded-full"
                 style={{
-                  width: "24px", height: "24px", borderRadius: "50%",
                   background: "radial-gradient(circle at 35% 35%, #2a2a3a, #0d0d14)",
                   border: "1.5px solid rgba(74,225,118,0.6)",
                   boxShadow: "0 0 10px rgba(74,225,118,0.4)",
@@ -1121,28 +1117,28 @@ function MagniShowcase() {
           )}
 
           {/* Stats — pop in one by one as drone lifts upward */}
-          <div className="absolute right-4 sm:right-10 top-1/2 -translate-y-1/2 flex flex-col gap-4 sm:gap-5 z-20">
+          <div className="absolute right-3 sm:right-10 top-[44%] sm:top-1/2 -translate-y-1/2 flex flex-col gap-2.5 sm:gap-5 z-20">
             {stats.map((s, i) => (
               <div
                 key={s.label}
-                className={`text-right px-3 py-1.5 rounded-xl backdrop-blur-sm ${triggered ? s.delay : "opacity-0"}`}
-                style={{ background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.28)" }}
+                className={`text-right px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl backdrop-blur-sm ${triggered ? s.delay : "opacity-0"}`}
+                style={{ background: "rgba(255,255,255,0.22)", border: "1px solid rgba(255,255,255,0.32)" }}
               >
                 <div
-                  className="text-[26px] sm:text-[42px] font-bold leading-none"
+                  className="text-[20px] sm:text-[42px] font-bold leading-none"
                   style={{ fontFamily: "Space Grotesk, sans-serif", color: "rgba(10,14,20,0.92)" }}
                 >
                   {s.label}
-                  <span className="text-[13px] sm:text-[18px] font-normal ml-1 opacity-75">/{s.unit}</span>
+                  <span className="text-[11px] sm:text-[18px] font-normal ml-0.5 sm:ml-1 opacity-75">/{s.unit}</span>
                 </div>
                 <div
-                  className="text-[10px] sm:text-[12px] font-bold uppercase tracking-wider mt-0.5"
-                  style={{ fontFamily: "JetBrains Mono, monospace", color: "rgba(10,14,20,0.75)" }}
+                  className="text-[9px] sm:text-[12px] font-bold uppercase tracking-wider mt-0.5"
+                  style={{ fontFamily: "JetBrains Mono, monospace", color: "rgba(10,14,20,0.78)" }}
                 >
                   {s.desc}
                 </div>
                 {i < stats.length - 1 && (
-                  <div className="mt-2 border-t border-black/15 w-20 ml-auto" />
+                  <div className="mt-1.5 sm:mt-2 border-t border-black/15 w-14 sm:w-20 ml-auto" />
                 )}
               </div>
             ))}
@@ -1150,17 +1146,17 @@ function MagniShowcase() {
 
           {/* Bottom pill stats bar */}
           <div
-            className="absolute bottom-0 left-0 right-0 flex gap-2 sm:gap-4 px-4 py-2 justify-center"
-            style={{ background: "rgba(5,5,8,0.88)", borderTop: "1px solid rgba(74,225,118,0.2)" }}
+            className="absolute bottom-0 left-0 right-0 flex flex-wrap gap-1.5 sm:gap-4 px-2 sm:px-4 py-2 justify-center"
+            style={{ background: "rgba(5,5,8,0.90)", borderTop: "1px solid rgba(74,225,118,0.2)" }}
           >
             {stats.map((s) => (
               <div
                 key={s.label}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-lg ${triggered ? s.delay : "opacity-0"}`}
+                className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 rounded-lg ${triggered ? s.delay : "opacity-0"}`}
                 style={{ background: "rgba(74,225,118,0.08)", border: "1px solid rgba(74,225,118,0.2)" }}
               >
-                <span className="text-[14px] sm:text-[16px] font-bold text-[#4ae176]" style={{ fontFamily: "Space Grotesk, sans-serif" }}>{s.label} {s.unit}</span>
-                <span className="text-[10px] text-white/40 lowercase" style={{ fontFamily: "JetBrains Mono, monospace" }}>{s.desc.toLowerCase()}</span>
+                <span className="text-[11px] sm:text-[16px] font-bold text-[#4ae176]" style={{ fontFamily: "Space Grotesk, sans-serif" }}>{s.label} {s.unit}</span>
+                <span className="text-[9px] sm:text-[10px] text-white/45 lowercase" style={{ fontFamily: "JetBrains Mono, monospace" }}>{s.desc.toLowerCase()}</span>
               </div>
             ))}
           </div>
