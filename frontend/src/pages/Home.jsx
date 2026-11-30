@@ -499,34 +499,34 @@ function DroneHexShowcase() {
                 background: "#07090e",
               }}
             >
-              {/* Fixed aspect box so object-cover crops the yellow top bar out */}
+              {/* Fixed aspect box so object-cover crops cleanly */}
               <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9" }}>
                 <img
                   src="/drone-hex-showcase.jpg"
                   alt="Heavy-lift hexacopter drone with gimbal camera"
                   className="absolute inset-0 w-full h-full object-cover"
-                  style={{ objectPosition: "center 30%" }}
+                  style={{ objectPosition: "center 22%" }}
+                />
+                {/* Bottom gradient hides the original image spec text */}
+                <div
+                  className="absolute bottom-0 left-0 right-0 pointer-events-none"
+                  style={{ height: "48%", background: "linear-gradient(to top, #07090e 38%, transparent 100%)" }}
                 />
               </div>
-              {/* Bottom gradient hides the original image spec text */}
-              <div
-                className="absolute bottom-0 left-0 right-0 pointer-events-none"
-                style={{ height: "40%", background: "linear-gradient(to top, #07090e 40%, transparent 100%)" }}
-              />
-              {/* Spec pills */}
-              <div className="absolute bottom-4 left-4 right-4 flex gap-2 flex-wrap">
+              {/* Spec pills — below image on mobile so drone isn't covered; overlaid on sm+ */}
+              <div className="grid grid-cols-3 gap-2 p-2.5 bg-[#07090e] border-t border-white/[0.08] sm:border-0 sm:bg-transparent sm:p-0 sm:absolute sm:bottom-4 sm:left-4 sm:right-4 sm:flex sm:flex-wrap sm:gap-2">
                 {specs.map((s) => (
                   <div
                     key={s.label}
-                    className="flex flex-col px-3 py-1.5 rounded-xl backdrop-blur-sm"
-                    style={{ background: "rgba(5,5,8,0.80)", border: "1px solid rgba(0,240,255,0.25)" }}
+                    className="flex flex-col px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl backdrop-blur-sm"
+                    style={{ background: "rgba(5,5,8,0.85)", border: "1px solid rgba(0,240,255,0.25)" }}
                   >
                     <span
-                      className="text-[15px] sm:text-[18px] font-bold text-[#00f0ff] leading-tight"
+                      className="text-[14px] sm:text-[18px] font-bold text-[#00f0ff] leading-tight"
                       style={{ fontFamily: "Space Grotesk, sans-serif" }}
                     >{s.label}</span>
                     <span
-                      className="text-[10px] text-white/45 leading-tight"
+                      className="text-[9px] sm:text-[10px] text-white/50 leading-tight"
                       style={{ fontFamily: "JetBrains Mono, monospace" }}
                     >{s.sub}</span>
                   </div>
