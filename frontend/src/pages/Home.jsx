@@ -915,6 +915,15 @@ function MagniShowcase() {
     return () => observer.disconnect()
   }, [])
 
+  // Automatically repeat the takeoff + stat reveal animation every 5 seconds
+  useEffect(() => {
+    if (!triggered) return
+    const timer = setInterval(() => {
+      setRunKey((k) => k + 1)
+    }, 5000)
+    return () => clearInterval(timer)
+  }, [triggered])
+
   const stats = [
     { label: "8", unit: "hrs",  desc: "Battery Life",   delay: "stat-reveal-1" },
     { label: "1.4", unit: "ft", desc: "Portability",    delay: "stat-reveal-2" },
@@ -975,17 +984,6 @@ function MagniShowcase() {
         >
           {/* Sky gradient overlay */}
           <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(135,206,235,0.92) 0%, rgba(91,163,217,0.95) 58%, rgba(42,111,168,1) 100%)" }} />
-
-          {/* Replay Flight button */}
-          <button
-            type="button"
-            onClick={() => { setTriggered(true); setRunKey((k) => k + 1) }}
-            className="absolute top-3 left-3 sm:top-4 sm:left-4 z-30 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold text-white/90 hover:text-white transition-all cursor-pointer backdrop-blur-md"
-            style={{ background: "rgba(5,5,8,0.55)", border: "1px solid rgba(255,255,255,0.2)", fontFamily: "JetBrains Mono, monospace" }}
-          >
-            <span className="material-symbols-outlined text-[#4ae176]" style={{ fontSize: "14px" }}>replay</span>
-            Replay Takeoff
-          </button>
 
           {/* Realistic layered hills & ground terrain at bottom */}
           <svg
