@@ -4,6 +4,7 @@ import DroneCard from '../components/DroneCard'
 import ShopCard from '../components/ShopCard'
 import { Hero as AnimatedHero } from '@/components/ui/animated-hero'
 import { DroneAiAssistant } from '@/components/ui/drone-ai-assistant'
+import { DroneBlueprint3D } from '@/components/ui/drone-blueprint-3d'
 import droneService from '../services/droneService'
 import { normalizeDrone } from '../lib/format'
 import {
@@ -1320,6 +1321,9 @@ function Home() {
 
       {/* ── PRODUCT SHOWCASE (DJI-style horizontal cards) ───────────────── */}
       <ProductShowcase />
+
+      {/* ── 3D INTERACTIVE WIREFRAME DRONE BLUEPRINT ────────────────────── */}
+      <DroneBlueprint3D />
 
       {/* ── USE CASES ───────────────────────────────────────────────────── */}
       <UseCasesSection />
