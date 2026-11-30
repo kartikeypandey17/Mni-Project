@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import DroneCard from '../components/DroneCard'
 import ShopCard from '../components/ShopCard'
 import { Hero as AnimatedHero } from '@/components/ui/animated-hero'
+import { DroneAiAssistant } from '@/components/ui/drone-ai-assistant'
 import droneService from '../services/droneService'
 import { normalizeDrone } from '../lib/format'
 import {
@@ -1516,6 +1517,9 @@ function Home() {
 
       {/* -- MAGNI ANIMATED SHOWCASE ------------------------------------------ */}
       <MagniShowcase />
+
+      {/* ── DRONEHUB AI THINKING ORB & INPUT ─────────────────────────────── */}
+      <DroneAiAssistant />
 
       {/* ── ANIMATED DRONE HERO CTA (framer-motion spring finale) ─────────── */}
       <AnimatedHero />
