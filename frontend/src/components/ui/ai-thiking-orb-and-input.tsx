@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 /* ───────────────────────────── copy ───────────────────────────── */
 const COPY = {
-  placeholder: "Ask about drones, pricing, payload, or DGCA…",
+  placeholder: "Ask about drones, pricing, or DGCA…",
   labels: ["Thinking", "Searching Fleet", "Analyzing Specs", "Composing"],
   done: "Done",
   answerTitle: "DroneHub AI",
@@ -38,8 +38,10 @@ const PILL_H = 60,
   CANVAS = 220;
 const CARD_H = 116;
 const FLY_D = 138;
-const pillW = () => Math.min(540, window.innerWidth - 40);
-const cardW = () => Math.min(340, window.innerWidth - 40);
+const pillW = (root?: HTMLElement | null) =>
+  Math.min(540, Math.max(240, (root?.clientWidth || window.innerWidth - 64) - 16));
+const cardW = (root?: HTMLElement | null) =>
+  Math.min(340, Math.max(240, (root?.clientWidth || window.innerWidth - 64) - 16));
 const homeDy = () => -102; // launches upward from bottom-anchored pill to upper-center of 250px stage
 
 /* ───────────────────────── math + easing ───────────────────────── */
@@ -692,7 +694,7 @@ function sampleAt(h: Sample[], t: number, out: Sample) {
 function createRuntime(env: Env): Runtime {
   const { actor, mover, root, status, pulse, ghosts, form } = env;
   const life = new AbortController();
-  const geo: Geo = { pw: pillW(), cw: cardW(), H: homeDy(), dir: -1 };
+  const geo: Geo = { pw: pillW(root), cw: cardW(root), H: homeDy(), dir: -1 };
   const orb = createOrb(env.canvas, env.getSpeed, env.isReduced);
   const vals: Record<string, number> = {};
   const dirty = new Set<string>();
@@ -1010,8 +1012,8 @@ function createRuntime(env: Env): Runtime {
     env.ui.clearInput();
     orb.reset();
     hist.length = 0;
-    geo.pw = pillW();
-    geo.cw = cardW();
+    geo.pw = pillW(root);
+    geo.cw = cardW(root);
     geo.H = homeDy();
     resetChannels();
     const pillCh = ["oPill", "oInput", "oGlow", "oAur", "oRing"];
@@ -1042,8 +1044,8 @@ function createRuntime(env: Env): Runtime {
     hist.length = 0;
     env.ui.setAnswer("");
     env.ui.resetLabel();
-    geo.pw = pillW();
-    geo.cw = cardW();
+    geo.pw = pillW(root);
+    geo.cw = cardW(root);
     geo.H = homeDy();
     resetChannels();
     setNow("pulse", -1);
@@ -1060,8 +1062,8 @@ function createRuntime(env: Env): Runtime {
     start(text, cfg) {
       if (busy) return false;
       busy = true;
-      geo.pw = pillW();
-      geo.cw = cardW();
+      geo.pw = pillW(root);
+      geo.cw = cardW(root);
       geo.H = homeDy();
       geo.dir = -geo.dir;
       orb.reset();
@@ -1084,8 +1086,8 @@ function createRuntime(env: Env): Runtime {
     hard,
     home() {
       if (busy) return;
-      geo.pw = pillW();
-      geo.cw = cardW();
+      geo.pw = pillW(root);
+      geo.cw = cardW(root);
       geo.H = homeDy();
       setNow("w", geo.pw);
       setNow("u", 0);
