@@ -51,7 +51,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4 {
+
+h1,
+h2,
+h3,
+h4 {
   letter-spacing: -0.015em;
 }
 
@@ -60,12 +64,18 @@ h1, h2, h3, h4 {
   color: #fff;
 }
 
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
   color-scheme: dark;
 }
 
@@ -75,10 +85,24 @@ select option {
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--color-line-strong); border-radius: 9999px; border: 2px solid var(--color-canvas); }
-::-webkit-scrollbar-thumb:hover { background: var(--color-subtle); }
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: 9999px;
+  border: 2px solid var(--color-canvas);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-subtle);
+}
 
 /* Material Symbols (used by a few public pages) */
 .material-symbols-outlined {
@@ -97,75 +121,219 @@ select option {
 }
 
 /* Hide scrollbar for horizontal scroll containers and sidebars */
-.scrollbar-hide::-webkit-scrollbar { display: none; }
-.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
 
-@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-.animate-fadeIn { animation: fade-in 0.18s ease-out; }
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fadeIn {
+  animation: fade-in 0.18s ease-out;
+}
 
 /* Infinite marquee scroll */
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.animate-marquee { animation: marquee 32s linear infinite; }
-.animate-marquee:hover { animation-play-state: paused; }
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
 
 /* Count-up number glow pulse */
 @keyframes glow-pulse {
-  0%, 100% { text-shadow: 0 0 20px rgba(0,240,255,0.3); }
-  50% { text-shadow: 0 0 60px rgba(0,240,255,0.7), 0 0 100px rgba(0,240,255,0.3); }
+
+  0%,
+  100% {
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  }
+
+  50% {
+    text-shadow: 0 0 60px rgba(0, 240, 255, 0.7), 0 0 100px rgba(0, 240, 255, 0.3);
+  }
 }
-.stat-glow { animation: glow-pulse 3s ease-in-out infinite; }
+
+.stat-glow {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
 
 /* Scroll-to-top button */
-@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-.scroll-to-top-enter { animation: fadeSlideUp 0.3s ease forwards; }
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-to-top-enter {
+  animation: fadeSlideUp 0.3s ease forwards;
+}
 
 /* Card shimmer sweep on hover */
-@keyframes shimmer-sweep { from { transform: translateX(-100%) skewX(-20deg); } to { transform: translateX(300%) skewX(-20deg); } }
-.card-shimmer { overflow: hidden; }
+@keyframes shimmer-sweep {
+  from {
+    transform: translateX(-100%) skewX(-20deg);
+  }
+
+  to {
+    transform: translateX(300%) skewX(-20deg);
+  }
+}
+
+.card-shimmer {
+  overflow: hidden;
+}
+
 .card-shimmer::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(0,240,255,0.06) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 240, 255, 0.06) 50%, transparent 100%);
   transform: translateX(-100%) skewX(-20deg);
   pointer-events: none;
 }
-.card-shimmer:hover::after { animation: shimmer-sweep 0.6s ease; }
+
+.card-shimmer:hover::after {
+  animation: shimmer-sweep 0.6s ease;
+}
 
 /* Live ping dot */
-@keyframes live-ping { 0% { transform: scale(1); opacity: 1; } 75%, 100% { transform: scale(2.5); opacity: 0; } }
-.live-ping { animation: live-ping 1.5s cubic-bezier(0,0,0.2,1) infinite; }
+@keyframes live-ping {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  75%,
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+@keyframes propeller-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.live-ping {
+  animation: live-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
 
 @media print {
-  body { background: #fff !important; color: #000 !important; }
-  aside, header, footer, button, .no-print { display: none !important; }
-  .print-only { display: block !important; }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  aside,
+  header,
+  footer,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
 }
 
 /* ── Interactive Animations ──────────────────────────────────────────────── */
 
 /* Infinite marquee scroll */
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.animate-marquee { animation: marquee 32s linear infinite; }
-.animate-marquee:hover { animation-play-state: paused; }
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
 
 /* Count-up glow pulse */
-@keyframes glow-pulse { 0%, 100% { text-shadow: 0 0 20px rgba(0,240,255,0.3); } 50% { text-shadow: 0 0 60px rgba(0,240,255,0.7), 0 0 100px rgba(0,240,255,0.3); } }
-.stat-glow { animation: glow-pulse 3s ease-in-out infinite; }
+@keyframes glow-pulse {
+
+  0%,
+  100% {
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  }
+
+  50% {
+    text-shadow: 0 0 60px rgba(0, 240, 255, 0.7), 0 0 100px rgba(0, 240, 255, 0.3);
+  }
+}
+
+.stat-glow {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
 
 /* Scroll-to-top button */
-@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-.scroll-to-top-enter { animation: fadeSlideUp 0.3s ease forwards; }
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-to-top-enter {
+  animation: fadeSlideUp 0.3s ease forwards;
+}
 
 /* Card shimmer sweep */
-@keyframes shimmer-sweep { 0% { left: -120%; } 100% { left: 120%; } }
-.card-shimmer { overflow: hidden; }
-.card-shimmer::after { content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.06) 50%, transparent 100%); transform: skewX(-20deg); pointer-events: none; }
-.card-shimmer:hover::after { animation: shimmer-sweep 0.6s ease; }
+@keyframes shimmer-sweep {
+  0% {
+    left: -120%;
+  }
 
-/* Live ping dot */
-@keyframes live-ping { 0% { transform: scale(1); opacity: 1; } 75%, 100% { transform: scale(2.5); opacity: 0; } }
-.live-ping { animation: live-ping 1.5s cubic-bezier(0,0,0.2,1) infinite; }
+  100% {
+    left: 120%;
+  }
+}
 
 /* ── Drone flight animation ───────────────────────────────────────────── */
 @keyframes drone-fly-up {
@@ -191,9 +359,14 @@ select option {
   70%  { opacity: 1; transform: translateX(-4px) scale(1.04); filter: blur(0px); }
   100% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0px); }
 }
+
 @keyframes propeller-spin {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
+}
+
+.live-ping {
+  animation: live-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 .drone-fly-up       { animation: drone-fly-up 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 .drone-hovering     { animation: drone-hover 2.6s ease-in-out 2.3s infinite; }
