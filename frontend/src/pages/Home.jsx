@@ -438,24 +438,26 @@ function DroneVideoSection() {
         }}
       >
         <div className="relative w-full" style={{ paddingBottom: `56.25%` }}>
-          <iframe
-            className="absolute inset-0 w-full h-full"
-            src="https://www.youtube.com/embed/kcfs1-ryKWE?autoplay=1&mute=1&loop=1&playlist=kcfs1-ryKWE&controls=0&showinfo=0&rel=0&iv_load_policy=3&modestbranding=1&start=0&disablekb=1&fs=0"
-            title="Drone in Action"
-            frameBorder="0"
-            allow="autoplay; encrypted-media"
-            allowFullScreen
-          />
-          {/* Click-blocker: prevents YouTube UI on hover */}
-          <div className="absolute inset-0 z-20" style={{ background: `transparent`, cursor: `default` }} />
-          {/* Top gradient — covers YouTube title bar */}
-          <div className="absolute top-0 left-0 right-0 z-30 pointer-events-none" style={{ height: `18%`, background: `linear-gradient(to bottom, #07090e 0%, transparent 100%)` }} />
-          {/* Bottom gradient — covers end screen */}
-          <div className="absolute bottom-0 left-0 right-0 z-30 pointer-events-none" style={{ height: `22%`, background: `linear-gradient(to top, #07090e 20%, transparent 100%)` }} />
-          {/* Left edge */}
-          <div className="absolute top-0 left-0 bottom-0 z-30 pointer-events-none" style={{ width: `6%`, background: `#07090e` }} />
-          {/* Right edge */}
-          <div className="absolute top-0 right-0 bottom-0 z-30 pointer-events-none" style={{ width: `6%`, background: `#07090e` }} />
+          <video
+            className="absolute inset-0 w-full h-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          >
+            <source
+              src="https://static.antigravity.tech/assets/24d6e5eb2c341855ace4158e5a84223f/First-flight-En.mp4"
+              type="video/mp4"
+            />
+            <source
+              src="https://static.antigravity.tech/assets/1380414017d6d572f4e97778a7932cc6/Common-flight-gameplay-En.mp4"
+              type="video/mp4"
+            />
+          </video>
+          {/* Subtle top & bottom vignette */}
+          <div className="absolute top-0 left-0 right-0 z-10 pointer-events-none" style={{ height: `14%`, background: `linear-gradient(to bottom, rgba(7,9,14,0.85) 0%, transparent 100%)` }} />
+          <div className="absolute bottom-0 left-0 right-0 z-10 pointer-events-none" style={{ height: `18%`, background: `linear-gradient(to top, rgba(7,9,14,0.9) 0%, transparent 100%)` }} />
         </div>
       </div>
 
