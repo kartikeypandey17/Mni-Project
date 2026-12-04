@@ -1289,6 +1289,205 @@ function AnimatedStatsBanner() {
   )
 }
 
+// ── Full-Bleed Aerial Video Hero ──────────────────────────────────────────
+const HERO_VIDEO_SOURCES = [
+  {
+    id: 'flight',
+    label: 'Flight Reel',
+    src: 'https://draganfly.com/wp-content/uploads/2022/03/DFLY-Hero-Video-FINAL-w_-Audio-Refreshed-March-2022-1-1.mp4#t=6',
+  },
+  {
+    id: 'ops',
+    label: 'Field Ops',
+    src: 'https://customer-wnwmjzjhs9x0dezp.cloudflarestream.com/7542cf3205d44cdb455239208ab0c038/downloads/default.mp4',
+  },
+]
+
+function AerialVideoHero() {
+  const videoRef = useRef(null)
+  const [sceneIdx, setSceneIdx] = useState(0)
+  const [showBrandCard, setShowBrandCard] = useState(false)
+  const [videoReady, setVideoReady] = useState(false)
+  const bumperTimerRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (bumperTimerRef.current) window.clearTimeout(bumperTimerRef.current)
+    }
+  }, [])
+
+  const switchScene = (idx) => {
+    if (bumperTimerRef.current) window.clearTimeout(bumperTimerRef.current)
+    setShowBrandCard(false)
+    setVideoReady(idx !== 0)
+    setSceneIdx(idx)
+    window.requestAnimationFrame(() => {
+      videoRef.current?.load()
+      videoRef.current?.play().catch(() => {})
+    })
+  }
+
+  const startOffset = sceneIdx === 0 ? 6 : 0
+
+  const handleLoadedMetadata = () => {
+    const v = videoRef.current
+    if (!v) return
+    if (startOffset > 0 && v.duration > startOffset + 10) {
+      if (v.currentTime < startOffset - 0.5) v.currentTime = startOffset
+    } else {
+      setVideoReady(true)
+    }
+  }
+
+  // Cover external intro & outro completely with DroneHub · www.mni-project.app
+  const handleTimeUpdate = () => {
+    const v = videoRef.current
+    if (!v || !v.duration || showBrandCard) return
+    if (!videoReady && v.currentTime >= startOffset - 0.25) {
+      setVideoReady(true)
+    }
+    const outroCut = sceneIdx === 0 ? 8.5 : 2.0
+    if (v.currentTime >= v.duration - outroCut) {
+      setShowBrandCard(true)
+      v.pause()
+      bumperTimerRef.current = window.setTimeout(() => {
+        if (videoRef.current) {
+          videoRef.current.currentTime = startOffset
+          videoRef.current.play().catch(() => {})
+        }
+        setShowBrandCard(false)
+      }, 2500)
+    }
+  }
+
+  return (
+    <section className="relative w-full h-[85vh] min-h-[540px] max-h-[840px] overflow-hidden bg-[#050508]">
+      {/* Autoplay looping aerial MP4 video — hidden until past 6s intro */}
+      <video
+        key={HERO_VIDEO_SOURCES[sceneIdx].id}
+        ref={videoRef}
+        className={`absolute inset-0 w-full h-full object-cover scale-[1.02] transition-opacity duration-500 ${
+          videoReady ? 'opacity-100' : 'opacity-0'
+        }`}
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        onLoadedMetadata={handleLoadedMetadata}
+        onTimeUpdate={handleTimeUpdate}
+      >
+        <source src={HERO_VIDEO_SOURCES[sceneIdx].src} type="video/mp4" />
+        <source src={HERO_VIDEO_SOURCES[(sceneIdx + 1) % 2].src} type="video/mp4" />
+      </video>
+
+      {/* Solid DroneHub Brand Bumper (covers intro seek + outro so external logo never flashes) */}
+      <div
+        className={`absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-300 pointer-events-none bg-[#050508] ${
+          showBrandCard || !videoReady ? 'opacity-100' : 'opacity-0'
+        }`}
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse 65% 55% at 50% 50%, rgba(0,240,255,0.12) 0%, transparent 70%)',
+        }}
+      >
+        <div
+          className="text-[40px] sm:text-[64px] font-bold tracking-tight text-white leading-none"
+          style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+        >
+          DRONE<span className="text-[#00f0ff]">HUB</span>
+        </div>
+        <div
+          className="mt-2 text-[11px] sm:text-[13px] tracking-[0.38em] uppercase text-white/60"
+          style={{ fontFamily: 'JetBrains Mono, monospace' }}
+        >
+          ABOVE ALL ELSE · ON-DEMAND FLEET
+        </div>
+        <div
+          className="mt-5 px-4 py-1.5 rounded-full text-[11px] sm:text-[13px] font-semibold tracking-widest text-[#00f0ff] border border-[#00f0ff]/35 bg-[#00f0ff]/[0.06]"
+          style={{ fontFamily: 'JetBrains Mono, monospace' }}
+        >
+          www.mni-project.app
+        </div>
+      </div>
+
+      {/* Dark left-to-right + bottom cinematic scrims so text pops cleanly */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(5,5,8,0.88) 0%, rgba(5,5,8,0.56) 50%, rgba(5,5,8,0.28) 100%)',
+        }}
+      />
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(5,5,8,0.65) 0%, transparent 25%, transparent 65%, #050508 100%)',
+        }}
+      />
+
+      {/* Foreground Content */}
+      <div className="relative z-10 h-full max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 pt-24 pb-16 flex flex-col justify-end sm:justify-center">
+        <div className="max-w-2xl space-y-5">
+          <h1
+            className="text-[36px] sm:text-[54px] lg:text-[66px] font-bold text-white leading-[1.06] tracking-tight drop-shadow-lg"
+            style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+          >
+            Creating The{' '}
+            <span
+              style={{
+                background: 'linear-gradient(90deg, #00f0ff, #0066ff)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+              }}
+            >
+              Future of Flight
+            </span>
+          </h1>
+
+          <p className="text-[14px] sm:text-[17px] text-white/80 leading-relaxed max-w-xl">
+            Enterprise-grade camera, thermal, mapping, and heavy-lift drones available for instant daily rental from verified local hubs.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Link
+              to="/drones"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-[13px] sm:text-[14px] font-bold text-[#001a2e] transition-all hover:opacity-90 hover:scale-[1.02] active:scale-95"
+              style={{
+                background: 'linear-gradient(90deg, #00f0ff, #0066ff)',
+                boxShadow: '0 0 24px rgba(0,240,255,0.35)',
+              }}
+            >
+              <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>flight_takeoff</span>
+              Explore Fleet
+            </Link>
+            <Link
+              to="/how-it-works"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-[13px] sm:text-[14px] font-semibold text-white border border-white/25 bg-black/45 backdrop-blur-md hover:border-[#00f0ff]/50 hover:bg-black/65 transition-all"
+            >
+              How It Works
+              <span className="material-symbols-outlined" style={{ fontSize: '17px' }}>arrow_forward</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom-center subtle scroll indicator */}
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 pointer-events-none hidden sm:flex flex-col items-center gap-1">
+        <span
+          className="text-[10px] uppercase tracking-[0.25em] text-white/50"
+          style={{ fontFamily: 'JetBrains Mono, monospace' }}
+        >
+          Scroll to Explore
+        </span>
+        <span className="material-symbols-outlined text-[#00f0ff] animate-bounce" style={{ fontSize: '18px' }}>
+          keyboard_arrow_down
+        </span>
+      </div>
+    </section>
+  )
+}
+
 function Home() {
   // Featured drones come from the live catalogue (admin-added drones included)
   const [featuredDrones, setFeaturedDrones] = useState([])
@@ -1310,8 +1509,39 @@ function Home() {
   return (
     <div className="bg-canvas overflow-hidden">
 
-      {/* ── HERO SLIDER ─────────────────────────────────────────────────── */}
-      <HeroSlider />
+      {/* ── FULL-BLEED AERIAL VIDEO HERO ───────────────────────────────── */}
+      <AerialVideoHero />
+
+      {/* ── MARQUEE TICKER DIVIDER ─────────────────────────────────────── */}
+      <MarqueeTicker />
+
+      {/* ── FRAMED FLEET SPOTLIGHT SLIDER ──────────────────────────────── */}
+      <section className="bg-[#050508] py-8 sm:py-12">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-10 lg:px-16">
+          <div className="flex items-center justify-between mb-4">
+            <span
+              className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#00f0ff]"
+              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00f0ff] animate-pulse" />
+              Featured Fleet Spotlight
+            </span>
+            <Link
+              to="/drones"
+              className="text-[11px] sm:text-xs font-medium text-white/55 hover:text-[#00f0ff] transition-colors"
+              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            >
+              View All Models →
+            </Link>
+          </div>
+          <div
+            className="rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10"
+            style={{ boxShadow: '0 0 50px rgba(0,240,255,0.06), 0 24px 60px rgba(0,0,0,0.65)' }}
+          >
+            <HeroSlider />
+          </div>
+        </div>
+      </section>
 
       {/* ── DRONE VIDEO ─────────────────────────────────────────────────── */}
       <DroneVideoSection />
