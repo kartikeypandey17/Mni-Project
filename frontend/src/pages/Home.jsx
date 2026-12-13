@@ -6,6 +6,7 @@ import { Hero as AnimatedHero } from '@/components/ui/animated-hero'
 import { DroneAiAssistant } from '@/components/ui/drone-ai-assistant'
 import { DroneBlueprint3D } from '@/components/ui/drone-blueprint-3d'
 import TiltedGridHeroDemo from '@/components/ui/tilted-grid-demo'
+import { MissionCalculator } from '@/components/ui/mission-calculator'
 import droneService from '../services/droneService'
 import { normalizeDrone } from '../lib/format'
 import {
@@ -1783,6 +1784,9 @@ function Home() {
 
       {/* ── STATS BANNER (animated) ──────────────────────────────────────────── */}
       <AnimatedStatsBanner />
+
+      {/* ── INTERACTIVE MISSION COST CALCULATOR ─────────────────────────── */}
+      <MissionCalculator />
 
       {/* ── WHY CHOOSE US ───────────────────────────────────────────────── */}
       <section className="bg-canvas py-10">
