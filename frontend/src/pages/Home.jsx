@@ -7,6 +7,7 @@ import { DroneAiAssistant } from '@/components/ui/drone-ai-assistant'
 import { DroneBlueprint3D } from '@/components/ui/drone-blueprint-3d'
 import TiltedGridHeroDemo from '@/components/ui/tilted-grid-demo'
 import { MissionCalculator } from '@/components/ui/mission-calculator'
+import { OpticsCompareSlider } from '@/components/ui/optics-compare-slider'
 import droneService from '../services/droneService'
 import { normalizeDrone } from '../lib/format'
 import {
@@ -1664,6 +1665,9 @@ function Home() {
 
       {/* ── USE CASES ───────────────────────────────────────────────────── */}
       <UseCasesSection />
+
+      {/* ── RGB VS THERMAL / LIDAR OPTICS DRAG SLIDER ───────────────────── */}
+      <OpticsCompareSlider />
 
       {/* ── CATEGORIES ──────────────────────────────────────────────────── */}
       <section className="bg-canvas py-10">
