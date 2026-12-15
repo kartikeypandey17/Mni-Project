@@ -8,6 +8,7 @@ import { DroneBlueprint3D } from '@/components/ui/drone-blueprint-3d'
 import TiltedGridHeroDemo from '@/components/ui/tilted-grid-demo'
 import { MissionCalculator } from '@/components/ui/mission-calculator'
 import { OpticsCompareSlider } from '@/components/ui/optics-compare-slider'
+import { IndiaHubRadar } from '@/components/ui/india-hub-radar'
 import droneService from '../services/droneService'
 import { normalizeDrone } from '../lib/format'
 import {
@@ -1829,6 +1830,9 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── PAN-INDIA LIVE DISPATCH RADAR ───────────────────────────────── */}
+      <IndiaHubRadar />
 
       {/* ── FEATURED SHOPS ──────────────────────────────────────────────── */}
       <section id="shops" className="bg-canvas py-10">
