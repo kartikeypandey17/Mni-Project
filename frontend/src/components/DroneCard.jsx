@@ -1,8 +1,9 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Heart, Clock, Camera, MapPin } from 'lucide-react'
+import { Heart, Clock, Camera, MapPin, Eye } from 'lucide-react'
 import { useWishlist } from '../hooks/useWishlist'
 import { formatINR } from '../lib/format'
+import { DroneQuickViewModal } from '@/components/ui/drone-quick-view-modal'
 
 const STATUS = {
   available: { label: 'Available', dot: 'bg-emerald-400' },
@@ -14,6 +15,7 @@ const STATUS = {
 /** Product card used across the storefront. */
 function DroneCard({ drone }) {
   const { has, toggle } = useWishlist()
+  const [quickOpen, setQuickOpen] = useState(false)
   const id = drone._id || drone.id
   const saved = has(id)
   const status = STATUS[(drone.status || 'available').toLowerCase()] || STATUS.available
@@ -21,12 +23,22 @@ function DroneCard({ drone }) {
   const location = drone.location?.city || drone.location || ''
 
   return (
+    <>
     <article className="card-shimmer group relative flex flex-col rounded-xl bg-surface border border-line hover:border-line-strong hover:shadow-[0_8px_32px_rgba(0,240,255,0.1)] hover:-translate-y-1 transition-all duration-300 overflow-hidden">
       <Link to={`/drones/${id}`} className="block aspect-[4/3] bg-surface-2 overflow-hidden">
         {drone.image && (
           <img src={drone.image} alt={drone.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
         )}
       </Link>
+
+      <button
+        type="button"
+        onClick={() => setQuickOpen(true)}
+        aria-label={`Quick view ${drone.name}`}
+        className="absolute left-3 top-3 w-8 h-8 rounded-full bg-black/55 backdrop-blur flex items-center justify-center text-white/85 hover:text-[#00f0ff] hover:bg-black/80 cursor-pointer transition-colors"
+      >
+        <Eye className="w-4 h-4" />
+      </button>
 
       <button
         type="button"
@@ -68,6 +80,8 @@ function DroneCard({ drone }) {
         </div>
       </div>
     </article>
+    <DroneQuickViewModal drone={drone} open={quickOpen} onClose={() => setQuickOpen(false)} />
+    </>
   )
 }
 

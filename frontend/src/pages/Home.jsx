@@ -9,6 +9,8 @@ import TiltedGridHeroDemo from '@/components/ui/tilted-grid-demo'
 import { MissionCalculator } from '@/components/ui/mission-calculator'
 import { OpticsCompareSlider } from '@/components/ui/optics-compare-slider'
 import { IndiaHubRadar } from '@/components/ui/india-hub-radar'
+import { DroneComparator } from '@/components/ui/drone-comparator'
+import { DroneHotspots } from '@/components/ui/drone-hotspots'
 import droneService from '../services/droneService'
 import { normalizeDrone } from '../lib/format'
 import {
@@ -1664,6 +1666,9 @@ function Home() {
       {/* ── 3D INTERACTIVE WIREFRAME DRONE BLUEPRINT ────────────────────── */}
       <DroneBlueprint3D />
 
+      {/* ── INTERACTIVE HARDWARE BREAKDOWN HOTSPOTS ─────────────────────── */}
+      <DroneHotspots />
+
       {/* ── USE CASES ───────────────────────────────────────────────────── */}
       <UseCasesSection />
 
@@ -1742,6 +1747,9 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── INTERACTIVE SIDE-BY-SIDE DRONE COMPARATOR ──────────────────── */}
+      <DroneComparator />
 
       {/* ── HOW IT WORKS ────────────────────────────────────────────────── */}
       <section className="bg-canvas py-10">

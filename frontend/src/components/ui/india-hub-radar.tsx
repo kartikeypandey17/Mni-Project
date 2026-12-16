@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import { Link } from "react-router-dom"
-import { MapPin, Radar, Clock, Store, Plane, ArrowRight } from "lucide-react"
+import { MapPin, Radar, Clock, Store, Plane, ArrowRight, Wind, Sun } from "lucide-react"
 
 const HUBS = [
   {
@@ -12,6 +12,9 @@ const HUBS = [
     shops: 14,
     drones: 132,
     eta: "2–3 hrs",
+    wind: "9 km/h",
+    visibility: "10 km",
+    safety: "SAFE TO FLY",
     highlight: "Cinema 8K, LiDAR Survey & Thermal",
   },
   {
@@ -23,6 +26,9 @@ const HUBS = [
     shops: 16,
     drones: 158,
     eta: "90 mins",
+    wind: "12 km/h",
+    visibility: "12 km",
+    safety: "SAFE TO FLY",
     highlight: "Film Production, Real Estate & FPV",
   },
   {
@@ -34,6 +40,9 @@ const HUBS = [
     shops: 9,
     drones: 74,
     eta: "2 hrs",
+    wind: "8 km/h",
+    visibility: "14 km",
+    safety: "OPTIMAL",
     highlight: "Agri Spraying & Industrial Inspection",
   },
   {
@@ -45,6 +54,9 @@ const HUBS = [
     shops: 8,
     drones: 68,
     eta: "2–4 hrs",
+    wind: "10 km/h",
+    visibility: "12 km",
+    safety: "SAFE TO FLY",
     highlight: "Enterprise Mapping & Heavy-Lift 10kg",
   },
   {
@@ -56,6 +68,9 @@ const HUBS = [
     shops: 12,
     drones: 118,
     eta: "2 hrs",
+    wind: "7 km/h",
+    visibility: "15 km",
+    safety: "OPTIMAL",
     highlight: "Autonomous R&D, RTK & Cinema Rigs",
   },
 ]
@@ -271,6 +286,27 @@ export function IndiaHubRadar() {
               <div className="text-xs text-white/60 pt-1">
                 <span className="text-white/40">Top demand: </span>
                 <span className="text-white/85 font-medium">{active.highlight}</span>
+              </div>
+
+              {/* Live Weather & Flight Safety Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#4ae176]/25 bg-[#4ae176]/[0.06] px-3.5 py-2.5 text-[11px]">
+                <span
+                  className="inline-flex items-center gap-1.5 font-bold text-[#4ae176]"
+                  style={{ fontFamily: "JetBrains Mono, monospace" }}
+                >
+                  <Sun className="w-3.5 h-3.5" />
+                  {active.safety}
+                </span>
+                <div
+                  className="flex items-center gap-3 text-white/70"
+                  style={{ fontFamily: "JetBrains Mono, monospace" }}
+                >
+                  <span className="inline-flex items-center gap-1">
+                    <Wind className="w-3.5 h-3.5 text-[#00f0ff]" />
+                    {active.wind}
+                  </span>
+                  <span>Vis {active.visibility}</span>
+                </div>
               </div>
 
               <Link
