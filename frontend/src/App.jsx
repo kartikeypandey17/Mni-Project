@@ -11,6 +11,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import ScrollToTopButton from './components/ScrollToTopButton'
+import { CommandPalette } from './components/ui/command-palette'
 import CustomerLayout from './layouts/CustomerLayout'
 import ShopOwnerLayout from './layouts/ShopOwnerLayout'
 import SuperAdminLayout from './layouts/SuperAdminLayout'
@@ -215,8 +216,9 @@ function AppLayout() {
       {/* Public Site Footer (Hidden on Dashboard routes) */}
       {!isDashboardRoute && <Footer />}
 
-      {/* Scroll-to-top progress ring (public pages only) */}
+      {/* Scroll-to-top progress ring & quick search palette (public pages only) */}
       {!isDashboardRoute && <ScrollToTopButton />}
+      {!isDashboardRoute && <CommandPalette />}
 
     </div>
   )

@@ -11,6 +11,7 @@ import { OpticsCompareSlider } from '@/components/ui/optics-compare-slider'
 import { IndiaHubRadar } from '@/components/ui/india-hub-radar'
 import { DroneComparator } from '@/components/ui/drone-comparator'
 import { DroneHotspots } from '@/components/ui/drone-hotspots'
+import { DgcaZoneChecker } from '@/components/ui/dgca-zone-checker'
 import droneService from '../services/droneService'
 import { normalizeDrone } from '../lib/format'
 import {
@@ -1800,6 +1801,9 @@ function Home() {
 
       {/* ── INTERACTIVE MISSION COST CALCULATOR ─────────────────────────── */}
       <MissionCalculator />
+
+      {/* ── DGCA FLIGHT ZONE & PERMIT CHECKER ───────────────────────────── */}
+      <DgcaZoneChecker />
 
       {/* ── WHY CHOOSE US ───────────────────────────────────────────────── */}
       <section className="bg-canvas py-10">
