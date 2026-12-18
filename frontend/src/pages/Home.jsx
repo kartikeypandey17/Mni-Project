@@ -12,6 +12,8 @@ import { IndiaHubRadar } from '@/components/ui/india-hub-radar'
 import { DroneComparator } from '@/components/ui/drone-comparator'
 import { DroneHotspots } from '@/components/ui/drone-hotspots'
 import { DgcaZoneChecker } from '@/components/ui/dgca-zone-checker'
+import { FlightSimulator } from '@/components/ui/flight-simulator'
+import { PilotReviews } from '@/components/ui/pilot-reviews'
 import droneService from '../services/droneService'
 import { normalizeDrone } from '../lib/format'
 import {
@@ -1805,6 +1807,9 @@ function Home() {
       {/* ── DGCA FLIGHT ZONE & PERMIT CHECKER ───────────────────────────── */}
       <DgcaZoneChecker />
 
+      {/* ── PAYLOAD & WIND FLIGHT SIMULATOR ─────────────────────────────── */}
+      <FlightSimulator />
+
       {/* ── WHY CHOOSE US ───────────────────────────────────────────────── */}
       <section className="bg-canvas py-10">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
@@ -1845,6 +1850,9 @@ function Home() {
 
       {/* ── PAN-INDIA LIVE DISPATCH RADAR ───────────────────────────────── */}
       <IndiaHubRadar />
+
+      {/* ── VERIFIED PILOT MISSION REVIEWS ──────────────────────────────── */}
+      <PilotReviews />
 
       {/* ── FEATURED SHOPS ──────────────────────────────────────────────── */}
       <section id="shops" className="bg-canvas py-10">
